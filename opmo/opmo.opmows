@@ -1,20 +1,20 @@
 ("workspace-view/layout-ratios"
- (1 (OM-CAPI::MAIN 240 NIL 812) (OM-CAPI::EDITOR-AND-LISTENER-LAYOUT 1219 NIL 127))
+ (1 (OM-CAPI::MAIN 240 NIL 1262) (OM-CAPI::EDITOR-AND-LISTENER-LAYOUT 731 NIL 149))
 )
 
 ("workspace-view/history"
- (("rubin.opmo" "rubin.opmo"))
+ (("rubin.opmo" "rubin.opmo") ("/Users/bornhoeft/Documents/code/github/sem-opmo/03-Length/01-length.opmo" "01-length.opmo") ("/Users/bornhoeft/Documents/code/github/sem-opmo/02-Pitch/04-frequency.opmo" "04-frequency.opmo") ("/Users/bornhoeft/Documents/code/github/sem-opmo/03-Length/03-quantisation.opmo" "03-quantisation.opmo") ("/Users/bornhoeft/Documents/code/github/sem-opmo/03-Length/02-rest.opmo" "02-rest.opmo") ("/Users/bornhoeft/Documents/code/github/sem-opmo/02-Pitch/03-chord.opmo" "03-chord.opmo") ("/Users/bornhoeft/Documents/code/github/sem-opmo/08-Probability/06-tendency.opmo" "06-tendency.opmo") ("/Users/bornhoeft/Documents/code/github/sem-opmo/13-Processes/02-transitions.opmo" "02-transitions.opmo"))
 )
 
 ("workspace-view/node-documents"
- NIL
+ (("/Users/bornhoeft/Documents/code/github/sem-opmo/03-Length/03-quantisation.opmo" :VERSION 1 :VIEW :EDITOR :NODES ((:KEY (:BINDING NUMB) :ID 1 :X 40 :Y 53 :EXPANDED NIL :GROUP-COLLAPSED NIL :EXPRESSION NIL :SECTIONS NIL :PARAMETER NIL) (:KEY (:BINDING QUANT16) :ID 2 :X 800 :Y 53 :EXPANDED NIL :GROUP-COLLAPSED NIL :EXPRESSION NIL :SECTIONS NIL :PARAMETER NIL) (:KEY (:CALL LIST 1) :ID 3 :X 840 :Y 412 :EXPANDED NIL :GROUP-COLLAPSED NIL :EXPRESSION NIL :SECTIONS NIL :PARAMETER NIL) (:KEY (:BINDING RND-RATIOS) :ID 4 :X 420 :Y 40 :EXPANDED NIL :GROUP-COLLAPSED NIL :EXPRESSION NIL :SECTIONS NIL :PARAMETER NIL) (:KEY (:CALL LIST 2) :ID 5 :X 440 :Y 466 :EXPANDED NIL :GROUP-COLLAPSED NIL :EXPRESSION T :SECTIONS NIL :PARAMETER NIL) (:KEY (:NESTED (:CALL LIST 2) ND-ITEM-1) :ID 6 :X 60 :Y 378 :EXPANDED NIL :GROUP-COLLAPSED NIL :EXPRESSION T :SECTIONS NIL :PARAMETER NIL) (:KEY (:NESTED (:CALL LIST 2) ND-ITEM-2) :ID 7 :X 60 :Y 554 :EXPANDED NIL :GROUP-COLLAPSED NIL :EXPRESSION T :SECTIONS NIL :PARAMETER NIL)) :ZOOM 1.1912748 :OFFSET-X -215.87036 :OFFSET-Y -189.12415 :BODY-RATIOS (952 NIL 300) :INSPECTOR-HIDDEN NIL :INSPECTOR-RATIOS (158 NIL 152 NIL 93) :INSPECTOR-HEIGHTS (254 253 252) :NCODE-LAYOUT (:BODY (922 NIL 300) :CENTRE (NIL 1 NIL 3) :SCORE (305 NIL NIL 95 NIL 40) :INSPECTOR-HIDDEN NIL :EDIT (2 NIL 1) :INSPECTOR-HEIGHTS (339 226 226) :VARIABLES NIL)))
 )
 
 ("workspace-view/current"
- "rubin.opmo"
+ "/Users/bornhoeft/Documents/code/github/sem-opmo/03-Length/03-quantisation.opmo"
 )
 
 ("workspace-view/navigator-display-states"
- ((:USER-LIBRARIES NIL NIL NIL) (:USER-MEDIA NIL NIL NIL) (:USER-DOCUMENTS NIL NIL NIL) (:USER-SCORES NIL NIL NIL) (:USER-WORKSPACE NIL #P"/Users/bornhoeft/Documents/code/github/ab-rubin/opmo/functions/" 0))
+ ((:USER-LIBRARIES NIL #P"/Users/bornhoeft/Documents/Opusmodus/User Source/Functions Documentation/" 0) (:USER-MEDIA NIL NIL 0) (:USER-DOCUMENTS (#P"/Users/bornhoeft/Documents/code/github/sem-opmo/13-Processes/" #P"/Users/bornhoeft/Documents/code/github/sem-opmo/03-Length/" #P"/Users/bornhoeft/Documents/code/github/sem-opmo/02-Pitch/") #P"/Users/bornhoeft/Documents/code/github/sem-opmo/03-Length/03-quantisation.opmo" 0) (:USER-SCORES NIL NIL 0) (:USER-WORKSPACE NIL #P"/Users/bornhoeft/Documents/code/github/ab-rubin/opmo/functions/" 0))
 )
 
