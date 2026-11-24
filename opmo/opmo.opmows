@@ -1,5 +1,5 @@
 ("workspace-view/layout-ratios"
- (1 (OM-CAPI::MAIN 240 NIL 1262) (OM-CAPI::EDITOR-AND-LISTENER-LAYOUT 731 NIL 149))
+ (1 (OM-CAPI::MAIN 240 NIL 731) (OM-CAPI::EDITOR-AND-LISTENER-LAYOUT 731 NIL 149))
 )
 
 ("workspace-view/history"
