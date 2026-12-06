@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="de" data-lang="de">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rubin – Dokumentation: Opusmodus und Pure Data – Achim Bornhoeft</title>
-<meta name="description" content="Dokumentation zu Rubin (2026) von Achim Bornhoeft: Computerkomposition in Opusmodus, Live-Elektronik in Pure Data, Einrichtung und Aufführung.">
+<title>Rubin – Documentation: Opusmodus and Pure Data – Achim Bornhoeft</title>
+<meta name="description" content="Documentation of Rubin (2026) by Achim Bornhoeft: computer-assisted composition in Opusmodus, live electronics in Pure Data, setup and performance.">
 <meta property="og:title" content="Rubin – Achim Bornhoeft">
 <meta property="og:description" content="Documentation: computer-assisted composition in Opusmodus, live electronics in Pure Data, setup and performance.">
 <style>
@@ -297,8 +297,8 @@ footer .sep { color: var(--muted); margin: 0 .4rem; }
     <a href="https://www.bornhoeft.org/works/rubin/"><span lang="de">Werkseite</span><span lang="en">Work page</span></a>
     <a href="https://github.com/bornhoeft/ab-rubin">GitHub</a>
     <div class="langswitch" role="group" aria-label="Sprache / Language">
-      <button type="button" data-lang="de" aria-pressed="true">DE</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="de" aria-pressed="false">DE</button>
     </div>
   </nav>
 </header>
@@ -306,23 +306,19 @@ footer .sep { color: var(--muted); margin: 0 .4rem; }
 <div class="wrap">
   <div class="title">
     <h1>Rubin</h1>
-    <p lang="de">Dokumentation: Computerkomposition mit Opusmodus und Live-Elektronik mit Pure Data</p>
-    <p lang="en">Documentation: computer-assisted composition with Opusmodus and live electronics with Pure Data</p>
   </div>
 
   <div class="grid intro-block">
     <div class="workdata">
-      <p><b>Rubin</b>2026<br>fl(bfl), cl(bcl), pno, vn, vc | electronics (4ch)<br>00:11:30</p>
+      <p><b>Rubin</b><br>2026<br>fl(bfl), cl(bcl), pno, vn, vc | electronics (4ch)<br>00:11:30</p>
       <p lang="de"><b>Uraufführung</b>22.11.2026<br>Sudhaus, Tübingen<br>Ensemble Phorminx</p>
       <p lang="en"><b>Premiere</b>22 Nov 2026<br>Sudhaus, Tübingen<br>Ensemble Phorminx</p>
       <p><b><span lang="de">Partitur</span><span lang="en">Score</span></b><a href="puredata/sco/Rubin.pdf">Rubin.pdf</a></p>
       <p><b><span lang="de">Patch und Audiodateien</span><span lang="en">Patch and audio files</span></b><a href="https://github.com/bornhoeft/ab-rubin/releases">Release v1.0.0</a></p>
-      <p><b><span lang="de">Quelltexte</span><span lang="en">Source files</span></b><a href="https://github.com/bornhoeft/ab-rubin">github.com/bornhoeft/ab-rubin</a></p>
-      <p><b>Software</b>Opusmodus 4.0.33573<br>Pure Data 0.56-2 (vanilla)</p>
+      <p><b>Repository</b><a href="https://github.com/bornhoeft/ab-rubin">github.com/bornhoeft/ab-rubin</a></p>
+      <p><b>Software</b><a href="https://opusmodus.com">Opusmodus 4.0.33573</a><br><a href="https://puredata.info">Pure Data 0.56-2 (vanilla)</a></p>
     </div>
     <div class="intro">
-      <p lang="de">Diese Dokumentation beschreibt, wie <i>Rubin</i> entstanden ist und wie die Elektronik eingerichtet und aufgeführt wird. Alle Angaben beziehen sich auf die Dateien in diesem Repository.</p>
-      <p lang="en">This documentation describes how <i>Rubin</i> was made and how the electronics are set up and performed. All information refers to the files in this repository.</p>
       <ol lang="de">
         <li><a href="#ueberblick">Überblick</a>: Zusammenspiel von Opusmodus und Pure Data</li>
         <li><a href="#opusmodus">Computerkomposition</a>: Arbeitsschritte im Quelltext <code>rubin.opmo</code></li>
@@ -1680,7 +1676,7 @@ cc-62 70 3000;</code></pre>
   }
 
   function setLang(lang) {
-    if (lang !== 'de' && lang !== 'en') lang = 'de';
+    if (lang !== 'de' && lang !== 'en') lang = 'en';
     root.setAttribute('data-lang', lang);
     root.setAttribute('lang', lang);
     document.title = titles[lang];
@@ -1690,8 +1686,7 @@ cc-62 70 3000;</code></pre>
   }
 
   var fromUrl = new URLSearchParams(location.search).get('lang');
-  var initial = fromUrl || store('rubin-lang') ||
-    ((navigator.language || 'de').toLowerCase().indexOf('de') === 0 ? 'de' : 'en');
+  var initial = fromUrl || store('rubin-lang') || 'en';
   setLang(initial);
 
   document.querySelectorAll('.langswitch button').forEach(function (b) {
