@@ -286,6 +286,209 @@ footer .sep { color: var(--muted); margin: 0 .4rem; }
   body { background: #fff; }
 }
 
+/* ---------- embedded code walkthroughs (Inside fit-sum-ratio,
+   Inside spread-develop), adapted to the site palette ---------- */
+details.walk {
+  --w-faint: #8c959f; --w-accent-soft: #e3f4df;
+  --w-mark: #9a6700; --w-mark-soft: #fff4c2;
+  --w-blk-a: #e3e8ed; --w-blk-b: #c9d1d9; --w-line-soft: #a8b1ba;
+  /* names used in inline styles of the original pages */
+  --ink: var(--fg); --accent: var(--link); --line-soft: var(--w-line-soft); --paper: var(--bg);
+  max-width: 52rem; margin: 0 0 1.6rem; background: var(--box);
+  border: 1px solid var(--border); border-radius: 6px;
+}
+details.walk > summary {
+  cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: .2rem .7rem; padding: .7rem 1rem .7rem 2.1rem; position: relative;
+}
+details.walk > summary::-webkit-details-marker { display: none; }
+details.walk > summary::before {
+  content: ""; position: absolute; left: 1rem; top: 1.2rem;
+  border-left: 6px solid var(--fg); border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent;
+  transition: transform .15s;
+}
+details.walk[open] > summary::before { transform: rotate(90deg); }
+details.walk > summary::after { margin-left: auto; font-size: .85rem; color: var(--link); }
+html[data-lang="en"] details.walk > summary::after { content: "Show"; }
+html[data-lang="en"] details.walk[open] > summary::after { content: "Hide"; }
+html[data-lang="de"] details.walk > summary::after { content: "Anzeigen"; }
+html[data-lang="de"] details.walk[open] > summary::after { content: "Ausblenden"; }
+details.walk > summary:hover { background: #f6f8fa; }
+details.walk[open] > summary { border-bottom: 1px solid var(--border); }
+.walk-t { font-weight: 600; }
+.walk-s { font-size: .9rem; color: var(--muted); }
+.walk-body { padding: 1.2rem 1.4rem 1.6rem; background: var(--bg); border-radius: 0 0 6px 6px; }
+@media (prefers-reduced-motion: reduce) { details.walk > summary::before { transition: none; } }
+
+.walk .label { font-weight: 600; font-size: .8rem; color: var(--muted); letter-spacing: .02em; }
+.walk .w-intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--border); }
+.walk .lede { font-size: 1.05rem; line-height: 1.55; margin: 0; }
+.walk .meta { font-size: .875rem; color: var(--muted); margin: 0; }
+.walk .w-toc ol { list-style: none; margin: .9rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; max-width: none; }
+.walk .w-toc li { margin: 0; font-size: .875rem; }
+.walk .w-toc span { color: var(--muted); }
+
+.walk section { padding: 1.8rem 0 .4rem; scroll-margin-top: 1rem; }
+.walk section + section { border-top: 1px solid var(--border); }
+.walk .sec-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: .3rem; margin-bottom: 1rem; }
+main .walk .sec-head h4 { font: 600 1.25rem/1.3 var(--mono); letter-spacing: 0; margin: 0; }
+main .walk .sec-head h4.serif { font-family: var(--sans); }
+.walk .sig { font-family: var(--mono); font-size: .8rem; color: var(--muted); overflow-x: auto; white-space: nowrap; letter-spacing: 0; }
+.walk .gist { font-size: 1.05rem; line-height: 1.5; margin: .3rem 0 1.1rem; }
+main .walk h5 { font-size: 1rem; font-weight: 600; line-height: 1.35; margin: 0 0 .3rem; }
+main .walk h6.example { font-size: .85rem; font-weight: 600; color: var(--muted); margin: 1.7rem 0 .5rem; }
+.walk p, .walk li, .walk dd { max-width: var(--measure); }
+.walk p { margin: 0 0 .8rem; }
+.walk code { white-space: normal; }
+.walk .note { margin-bottom: 1.2rem; }
+
+.walk ol.steps { list-style: none; margin: .5rem 0 0; padding: 0; counter-reset: step; display: grid; gap: 1.6rem; max-width: none; }
+.walk ol.steps > li { counter-increment: step; display: grid; grid-template-columns: 2.1rem minmax(0, 1fr); column-gap: .8rem; margin: 0; max-width: none; }
+.walk ol.steps > li::before {
+  content: counter(step); grid-column: 1; grid-row: 1 / span 12; align-self: start;
+  width: 1.75rem; height: 1.75rem; display: grid; place-items: center; margin-top: .05rem;
+  font-weight: 600; font-size: .85rem; line-height: 1; color: var(--link);
+  border: 1.5px solid var(--link); border-radius: 50%;
+}
+.walk ol.steps > li > * { grid-column: 2; }
+.walk ol.steps > li > *:last-child { margin-bottom: 0; }
+
+.walk figure { max-width: none; }
+.walk figure.code { margin: .6rem 0 .9rem; }
+.walk figure.code figcaption { font-size: .72rem; font-weight: 600; letter-spacing: .04em; color: var(--w-faint); margin: 0 0 .25rem; }
+.walk pre { max-width: none; margin: 0; padding: .7rem 1rem; font-size: 12.5px; line-height: 1.55; tab-size: 2; }
+.walk pre .ln { display: inline-block; width: 3.4em; padding-right: 1.1em; text-align: right; color: var(--w-faint); user-select: none; -webkit-user-select: none; }
+.walk pre .k { font-weight: 600; color: var(--fg); }
+.walk pre .s { color: var(--w-mark); }
+.walk pre .c { color: var(--w-faint); font-style: italic; }
+.walk pre .kw, .walk pre .f { color: var(--link); }
+
+.walk .formula {
+  margin: .7rem 0 1rem; padding: .8rem 1rem; background: var(--box);
+  border: 1px solid var(--border); border-radius: 6px;
+  font-size: 1.15rem; line-height: 1.4; overflow-x: auto; white-space: nowrap;
+}
+.walk .formula var { font-style: italic; }
+.walk .formula small { display: block; font-size: .85rem; color: var(--muted); white-space: normal; margin-top: .25rem; }
+.walk .formula code { font-size: .74em; }
+
+.walk .tbl { overflow-x: auto; margin: .7rem 0 .5rem; }
+.walk table { width: 100%; font-family: var(--mono); font-size: 12.5px; letter-spacing: 0; line-height: 1.35; }
+.walk th { font-family: var(--sans); font-size: .78rem; text-align: right; white-space: nowrap; vertical-align: bottom; }
+.walk td { text-align: right; white-space: nowrap; }
+.walk th:first-child, .walk td:first-child, .walk td.l, .walk th.l { text-align: left; }
+.walk tfoot td { font-weight: 600; background: #f6f8fa; }
+.walk td.moved { background: var(--w-mark-soft); color: var(--w-mark); font-weight: 600; }
+.walk td.lift { background: var(--w-accent-soft); color: var(--link); font-weight: 600; }
+.walk td.dim { color: var(--w-faint); }
+.walk td.ids { text-align: left; word-spacing: .2em; }
+.walk td b { font-weight: 600; color: var(--w-mark); background: var(--w-mark-soft); border-radius: 2px; padding: 0 2px; }
+.walk td i { font-style: normal; color: var(--link); background: var(--w-accent-soft); border-radius: 2px; padding: 0 2px; }
+.walk tr.hl td { background: var(--w-accent-soft); }
+.walk .truth td:nth-child(3), .walk .truth td:nth-child(4) { color: var(--link); }
+.walk .tnote { font-size: .875rem; color: var(--muted); margin: .4rem 0 .9rem; }
+.walk .key { display: inline-block; width: .8em; height: .8em; border-radius: 2px; vertical-align: -.05em; margin-right: .3em; }
+.walk .key.moved { background: var(--w-mark-soft); box-shadow: inset 0 0 0 1px var(--w-mark); }
+.walk .key.lift { background: var(--w-accent-soft); box-shadow: inset 0 0 0 1px var(--link); }
+
+.walk .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: .5rem; margin: 1.2rem 0 1.4rem; }
+.walk .flow .node {
+  flex: 1 1 110px; display: grid; align-content: start; gap: .2rem; padding: .6rem .7rem .7rem;
+  background: var(--box); border: 1px solid var(--border); border-radius: 6px;
+}
+.walk .flow .node b { font-weight: 600; font-size: .9rem; }
+.walk .flow .node span { font-size: .85rem; line-height: 1.4; color: var(--muted); }
+.walk .flow .node code { font-size: .75rem; background: none; padding: 0; color: var(--link); }
+.walk .flow .node.out { background: var(--w-accent-soft); border-color: transparent; }
+.walk .flow .node.out b { color: var(--link); }
+.walk .flow .arrow { flex: 0 0 auto; align-self: center; color: var(--w-faint); font-size: 1.1rem; }
+.walk .halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.6rem; margin-top: -.4rem; }
+.walk .halves p { font-size: .9rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: .5rem; }
+.walk dl.gloss { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .45rem 1.3rem; margin: .9rem 0 .4rem; font-size: .95rem; }
+.walk dl.gloss dt { font-family: var(--mono); font-size: .85rem; color: var(--link); padding-top: .1rem; letter-spacing: 0; }
+.walk dl.gloss dd { margin: 0; }
+
+.walk figure.ruler-fig { margin: 1.4rem 0 .6rem; }
+.walk .ruler-scroll { overflow-x: auto; padding-bottom: 4px; }
+.walk .ruler { min-width: 620px; display: grid; grid-template-columns: repeat(32, minmax(0, 1fr)); grid-template-rows: 64px 38px 10px 18px; }
+.walk .ruler .cbar { grid-row: 1; display: flex; align-items: flex-end; padding: 0 3px 4px; }
+.walk .ruler .cbar i { display: block; width: 100%; background: var(--fg); opacity: .45; border-radius: 2px 2px 0 0; min-height: 3px; }
+.walk .ruler .blk { grid-row: 2; display: grid; place-items: center; font-weight: 600; font-size: .75rem; border-right: 2px solid var(--bg); border-radius: 2px; font-variant-numeric: tabular-nums; }
+.walk .ruler .blk.a { background: var(--w-blk-a); }
+.walk .ruler .blk.b { background: var(--w-blk-b); }
+.walk .ruler .tk { grid-row: 3; border-left: 1px solid var(--border); }
+.walk .ruler .tk.bar { border-left: 1.5px solid var(--muted); }
+.walk .ruler .tk.w-end { border-right: 1.5px solid var(--muted); }
+.walk .ruler .bn { grid-row: 4; grid-column: span 8; font-size: .72rem; color: var(--w-faint); padding-left: 3px; }
+.walk figcaption { max-width: var(--measure); }
+
+.walk .w-notes { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: .5rem; }
+.walk .w-note, .walk .w-intro > *, .walk .sec-head > * { min-width: 0; }
+.walk .w-note { padding: 1.1rem 0; border-top: 1px solid var(--border); }
+.walk .w-note:first-child { border-top: 0; padding-top: .2rem; }
+.walk .w-note h5 { margin-bottom: .4rem; }
+.walk .w-note pre { margin: .3rem 0 .8rem; }
+.walk footer.src { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: .875rem; color: var(--muted); display: grid; gap: .3rem; }
+.walk footer.src p { margin: 0; }
+
+.walk details.src { margin: .2rem 0 1.3rem; border: 1px solid var(--border); border-radius: 6px; background: var(--subtle); }
+.walk details.src summary {
+  cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: .8rem;
+  padding: .5rem .9rem; font-weight: 600; font-size: .8rem; color: var(--muted);
+}
+.walk details.src summary::-webkit-details-marker { display: none; }
+.walk details.src summary::after { content: "Hide"; color: var(--link); font-weight: 500; }
+.walk details.src:not([open]) summary::after { content: "Show"; }
+.walk details.src pre { border: 0; border-top: 1px solid var(--border); border-radius: 0 0 6px 6px; padding: .7rem 1rem .8rem 0; font-size: 12px; }
+
+.walk .pm { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 5px; margin: 1rem 0 .4rem; }
+.walk .pm > div { background: var(--box); border: 1px solid var(--border); border-radius: 4px; padding: 5px 6px 6px; min-width: 0; display: grid; gap: 1px; font-variant-numeric: tabular-nums; }
+.walk .pm > div.w-end { background: var(--w-accent-soft); border-color: transparent; }
+.walk .pm .id { font-weight: 600; font-size: .68rem; color: var(--muted); }
+.walk .pm .p { font-family: var(--mono); font-size: .9rem; letter-spacing: 0; }
+.walk .pm .d { font-size: .72rem; color: var(--muted); white-space: nowrap; }
+
+.walk figure.w-chart { margin: 1.4rem 0 .6rem; }
+.walk .chart-box { position: relative; overflow-x: auto; }
+.walk .chart-box svg { display: block; width: 100%; min-width: 520px; height: auto; }
+.walk .chart-box .w-grid { stroke: var(--border); stroke-width: 1; }
+.walk .chart-box .axis { stroke: var(--muted); stroke-width: 1; }
+.walk .chart-box text { fill: var(--muted); font-family: var(--sans); font-size: 12px; }
+.walk .chart-box text.lab { fill: var(--fg); font-weight: 600; }
+.walk .chart-box .v { fill: none; stroke: var(--w-line-soft); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.walk .chart-box .v.bass { stroke: var(--link); }
+.walk .chart-box .v.top { stroke: var(--fg); stroke-opacity: .8; }
+.walk .chart-box .zero { fill: var(--bg); stroke: var(--link); stroke-width: 2; }
+.walk .chart-box .cross { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.walk .chart-box .dot { fill: var(--bg); stroke: var(--fg); stroke-width: 1.5; }
+.walk .w-tip {
+  position: absolute; top: 8px; pointer-events: none; white-space: nowrap;
+  background: var(--box); border: 1px solid var(--border); border-radius: 6px; padding: .45rem .6rem;
+  font-family: var(--mono); font-size: 12px; line-height: 1.45; letter-spacing: 0;
+  box-shadow: 0 4px 14px rgba(20,22,23,.1); font-variant-numeric: tabular-nums;
+}
+.walk .w-tip .th { font-family: var(--sans); font-weight: 600; font-size: .75rem; color: var(--muted); margin-bottom: 2px; }
+.walk .legend { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; font-size: .8rem; color: var(--muted); margin-top: .5rem; }
+.walk .legend span { display: inline-flex; align-items: center; gap: .4rem; }
+.walk .legend i { display: inline-block; width: 18px; height: 2px; border-radius: 1px; }
+
+@media (max-width: 720px) {
+  .walk .pm { grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); }
+}
+@media (max-width: 600px) {
+  .walk-body { padding: 1rem .8rem 1.2rem; }
+  .walk .flow { flex-direction: column; }
+  .walk .flow .arrow { transform: rotate(90deg); align-self: center; }
+  .walk .halves { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+  .walk dl.gloss { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+  .walk dl.gloss dd { margin-bottom: .5rem; }
+  .walk ol.steps > li { grid-template-columns: 1.9rem minmax(0, 1fr); column-gap: .6rem; }
+  .walk .formula { font-size: 1rem; }
+}
+@media print {
+  details.walk > summary::after { content: none !important; }
+}
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 2v12M6.5 5v9M10 8v6M13 10v4' stroke='%23141617' stroke-width='2'/%3E%3C/svg%3E">
 </head>
@@ -557,8 +760,659 @@ footer .sep { color: var(--muted); margin: 0 .4rem; }
     <figcaption lang="de"><b>Abb.&nbsp;3</b> Die 13 Dauernfolgen (Opusmodus-Vorschau). Die Dauern sind am Anfang und am Ende lang und um Ereignis 50 am kürzesten (1/2).</figcaption>
     <figcaption lang="en"><b>Fig.&nbsp;3</b> The 13 duration sequences (Opusmodus preview). Durations are long at the beginning and the end and shortest (1/2) around event 50.</figcaption>
   </figure>
-  <p lang="de"><b>Funktionsweise:</b> <code>fit-sum</code> skaliert die Werte auf die Zielsumme, rundet sie auf das Raster und verteilt den Rundungsrest so, dass die Summe exakt stimmt und Minimum und Maximum eingehalten werden. Alle Werte bleiben rationale Zahlen. Eine Fassung in reinem Common Lisp enthält <a href="https://github.com/bornhoeft/ab-rubin/blob/main/opmo/functions/lisp/fit-sum-ratio.lisp">fit-sum-ratio.lisp</a>; die Seite <a href="opmo/functions/lisp/inside-fit-sum-ratio.html">Inside fit-sum-ratio</a> erklärt sie Schritt für Schritt.</p>
-  <p lang="en"><b>How it works:</b> <code>fit-sum</code> scales the values to the target sum, rounds them to the grid and distributes the rounding remainder so that the sum is exact and the minimum and maximum are respected. All values remain rational numbers. A plain Common Lisp version is in <a href="https://github.com/bornhoeft/ab-rubin/blob/main/opmo/functions/lisp/fit-sum-ratio.lisp">fit-sum-ratio.lisp</a>; the page <a href="opmo/functions/lisp/inside-fit-sum-ratio.html">Inside fit-sum-ratio</a> explains it step by step.</p>
+  <p lang="de"><b>Funktionsweise:</b> <code>fit-sum</code> skaliert die Werte auf die Zielsumme, rundet sie auf das Raster und verteilt den Rundungsrest so, dass die Summe exakt stimmt und Minimum und Maximum eingehalten werden. Alle Werte bleiben rationale Zahlen.</p>
+  <p lang="de"><code>rubin.opmo</code> enthält die Funktion selbst; sie ist identisch mit Variante&nbsp;A in <a href="https://github.com/bornhoeft/ab-rubin/blob/main/opmo/functions/lisp/fit-sum-ratio.lisp">fit-sum-ratio.lisp</a>. Die <a href="#walk-fit-sum">Code-Erläuterung</a> unten beschreibt jeden Schritt mit Rechenbeispielen.</p>
+  <p lang="en"><b>How it works:</b> <code>fit-sum</code> scales the values to the target sum, rounds them to the grid and distributes the rounding remainder so that the sum is exact and the minimum and maximum are respected. All values remain rational numbers.</p>
+  <p lang="en"><code>rubin.opmo</code> contains the function itself; it is identical to variant&nbsp;A in <a href="https://github.com/bornhoeft/ab-rubin/blob/main/opmo/functions/lisp/fit-sum-ratio.lisp">fit-sum-ratio.lisp</a>. The <a href="#walk-fit-sum">code walkthrough</a> below explains every step with worked examples.</p>
+<details class="walk" id="walk-fit-sum">
+  <summary><span class="walk-t">Inside fit-sum-ratio</span><span class="walk-s" lang="en">Code walkthrough of <code>fit-sum-ratio.lisp</code></span><span class="walk-s" lang="de">Code-Erläuterung zu <code>fit-sum-ratio.lisp</code> (englisch)</span></summary>
+  <div class="walk-body">
+<div class="note" lang="en"><p class="note-t">Note</p><p><code>rubin.opmo</code> contains its own copy of <code>grid-unit</code>, <code>fix-rounding</code>, <code>check-sum-range</code> and <code>fit-sum</code> (variant A below). In the piece it is called with <code>:quantize '(1 2 4 8 16) :min 1/2 :max 3</code> and a total of 200 (section 2.2).</p></div><div class="note" lang="de"><p class="note-t">Hinweis</p><p><code>rubin.opmo</code> enthält eine eigene Kopie von <code>grid-unit</code>, <code>fix-rounding</code>, <code>check-sum-range</code> und <code>fit-sum</code> (Variante A unten). Im Stück wird <code>fit-sum</code> mit <code>:quantize '(1 2 4 8 16) :min 1/2 :max 3</code> und der Summe 200 aufgerufen (Abschnitt 2.2). Die folgende Erläuterung ist englisch.</p></div>
+<header class="w-intro">
+<div class="label">Code walkthrough</div>
+
+<p class="lede">Five functions that turn a contour into <var>n</var> durations with an exact total, a shortest and a longest value, all on a rhythmic grid. Every step of the calculation, in plain terms, traced with real numbers.</p>
+<p class="meta">All traces were run in SBCL 2.2.9. The Opusmodus functions <code>half-sine</code>, <code>gen-transition</code> and <code>vector-map</code> are not available there, so the worked examples use explicit contours, and <code>fit-sum-om</code> was tested with stand-ins (marked where it matters).</p>
+</header>
+<nav class="w-toc" aria-label="Walkthrough contents"><ol><li><a href="#fs-overview"><code>overview</code> <span>the idea, the units</span></a></li><li><a href="#fs-grid-unit"><code>grid-unit</code> <span>helper</span></a></li><li><a href="#fs-fix-rounding"><code>fix-rounding</code> <span>the exact part</span></a></li><li><a href="#fs-check-sum-range"><code>check-sum-range</code> <span>early guard</span></a></li><li><a href="#fs-fit-sum"><code>fit-sum</code> <span>variant A, plain Lisp</span></a></li><li><a href="#fs-fit-sum-om"><code>fit-sum-om</code> <span>variant B, Opusmodus</span></a></li><li><a href="#fs-notes"><code>notes</code> <span>things worth knowing</span></a></li></ol></nav>
+<!-- ======================================================= -->
+<section id="fs-overview">
+<div class="sec-head">
+<div class="label">Overview</div>
+<h4 class="serif">The idea in one picture</h4>
+</div>
+<p>The file answers one question: how do I get <var>n</var> rhythmic values that follow a shape, stay between a shortest and a longest value, sit on a grid, and add up to <em>exactly</em> a given length?</p>
+<div class="flow" role="list">
+<div class="node" role="listitem"><b>Contour</b><span>any list of numbers, e.g. <code>half-sine</code></span></div>
+<div aria-hidden="true" class="arrow">→</div>
+<div class="node" role="listitem"><b>Normalise</b><span>lowest point 0, highest point 1</span></div>
+<div aria-hidden="true" class="arrow">→</div>
+<div class="node" role="listitem"><b>Bend</b><span>map to MIN…MAX, curvature tuned until the sum fits</span></div>
+<div aria-hidden="true" class="arrow">→</div>
+<div class="node" role="listitem"><b>Snap</b><span>scale, round to the grid, repair the sum</span></div>
+<div aria-hidden="true" class="arrow">→</div>
+<div class="node out" role="listitem"><b>Exact ratios</b><span>e.g. <code>(1/4 5/8 1 …)</code></span></div>
+</div>
+<div class="halves">
+<p><strong>Get close</strong> — normalise and bend. Done with floating-point numbers, so the sum is only approximately right. <code>fit-sum</code> and <code>fit-sum-om</code> differ only here.</p>
+<p><strong>Land exactly</strong> — snap. Done with whole numbers by <code>fix-rounding</code>, so the sum is exact. Both variants share this part.</p>
+</div>
+<h5>Counting in grid units</h5>
+<p>The trick behind the exact sum: <code>fix-rounding</code> never adds up 3/8 and 5/8 directly. It counts in whole <em>grid units</em>. On an eighth grid (unit 1/8), 3/8 is 3 units and a total of 4 is 32 units. Whole numbers add without any rounding error; multiplying back by 1/8 at the very end gives exact ratios.</p>
+<p>The same words come up in every function below:</p>
+<dl class="gloss">
+<dt>n</dt><dd>how many values you want</dd>
+<dt>total</dt><dd>what they must add up to (a ratio, e.g. <code>8</code>)</dd>
+<dt>min, max</dt><dd>shortest and longest allowed value</dd>
+<dt>quantize</dt><dd>the list of divisions allowed, e.g. <code>'(1 2 4 8)</code></dd>
+<dt>unit</dt><dd>the finest grid step those divisions share, e.g. 1/8</dd>
+<dt>steps</dt><dd>the total, counted in units (8 ÷ 1/8 = 64)</dd>
+<dt>lo, hi</dt><dd>min and max, counted in units</dd>
+<dt>rest</dt><dd>units still missing (positive) or too many (negative)</dd>
+<dt>err</dt><dd>how much a value lost or gained by rounding</dd>
+</dl>
+</section>
+<!-- ======================================================= -->
+<section id="fs-grid-unit">
+<div class="sec-head">
+<div class="label">Helper</div>
+<h4>grid-unit</h4>
+<div class="sig">(grid-unit quantize) → ratio</div>
+</div>
+<details class="src" open="">
+<summary><span>Source · fit-sum-ratio.lisp, lines 19–22</span></summary>
+<pre><span class="ln">19</span>(<span class="k">defun</span> grid-unit (quantize)
+<span class="ln">20</span>  <span class="s">"Smallest common time unit of a QUANTIZE list.</span>
+<span class="ln">21</span><span class="s">'(1 2 4) =&gt; 1/4, '(1 2 4 8) =&gt; 1/8, '(1 2 3) =&gt; 1/6."</span>
+<span class="ln">22</span>  (/ 1 (reduce <span class="f">#'lcm</span> quantize)))</pre>
+</details>
+<p class="gist">Finds the finest grid on which every division in the quantize list fits.</p>
+<ol class="steps">
+<li>
+<h5>Least common multiple</h5>
+<p><code>(reduce #'lcm quantize)</code> finds the smallest whole number that every entry divides evenly. For <code>'(1 2 4 8)</code> that is 8. For <code>'(1 2 3)</code> it is 6, not 3: halves (3/6) and thirds (2/6) only meet on sixths.</p>
+</li>
+<li>
+<h5>Invert it</h5>
+<p><code>(/ 1 …)</code> turns the count into a length: one grid unit.</p>
+<figure class="code"><figcaption>LINE 22</figcaption><pre>(/ 1 (reduce #'lcm quantize))</pre></figure>
+</li>
+</ol>
+<div class="tbl">
+<table>
+<thead><tr><th>quantize</th><th>lcm</th><th>unit</th><th class="l">meaning</th></tr></thead>
+<tbody>
+<tr><td>(1 2 4)</td><td>4</td><td>1/4</td><td class="l">quarters of 1</td></tr>
+<tr><td>(1 2 4 8)</td><td>8</td><td>1/8</td><td class="l">eighths of 1</td></tr>
+<tr><td>(1 2 3)</td><td>6</td><td>1/6</td><td class="l">halves and thirds together</td></tr>
+<tr><td>(1 2 3 6)</td><td>6</td><td>1/6</td><td class="l">same grid as (1 2 3)</td></tr>
+<tr><td>(1 3 4)</td><td>12</td><td>1/12</td><td class="l">thirds and quarters together</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- ======================================================= -->
+<section id="fs-fix-rounding">
+<div class="sec-head">
+<div class="label">Core · shared by both variants</div>
+<h4>fix-rounding</h4>
+<div class="sig">(fix-rounding values total &amp;key quantize min max) → ratios</div>
+</div>
+<details class="src" open="">
+<summary><span>Source · fit-sum-ratio.lisp, lines 24–78</span></summary>
+<pre><span class="ln">24</span>(<span class="k">defun</span> fix-rounding (values total &amp;key (quantize '(1 2 4))
+<span class="ln">25</span>                                       min max)
+<span class="ln">26</span>  <span class="s">"Scales VALUES (ratios) so their sum is TOTAL, snaps every</span>
+<span class="ln">27</span><span class="s">value to the grid given by QUANTIZE and distributes the</span>
+<span class="ln">28</span><span class="s">rounding remainder, so that the sum is EXACTLY TOTAL --</span>
+<span class="ln">29</span><span class="s">one grid unit at a time, first where the rounding error was</span>
+<span class="ln">30</span><span class="s">largest, and only within MIN ... MAX.</span>
+<span class="ln">31</span><span class="s">MIN/MAX are ratios; MIN defaults to one grid unit, so no</span>
+<span class="ln">32</span><span class="s">value can collapse to zero.</span>
+<span class="ln">33</span><span class="s">Ex.:</span>
+<span class="ln">34</span><span class="s"> (fix-rounding '(1/4 1/8 1/4 3/4 1 3/8) 4</span>
+<span class="ln">35</span><span class="s">               :quantize '(1 2 4))</span>
+<span class="ln">36</span><span class="s"> =&gt; (1/2 1/4 1/4 1 3/2 1/2)</span>
+<span class="ln">37</span><span class="s"> (fix-rounding '(1/4 1/8 1/4 3/4 1 3/8) 4</span>
+<span class="ln">38</span><span class="s">               :quantize '(1 2 4 8))</span>
+<span class="ln">39</span><span class="s"> =&gt; (3/8 1/8 3/8 9/8 3/2 1/2)"</span>
+<span class="ln">40</span>  (<span class="k">let*</span> ((unit  (grid-unit quantize))
+<span class="ln">41</span>         (steps (round (/ total unit)))
+<span class="ln">42</span>         (lo    (<span class="k">if</span> min (max 1 (ceiling (/ min unit))) 1))
+<span class="ln">43</span>         (hi    (<span class="k">if</span> max (floor (/ max unit)) steps))
+<span class="ln">44</span>         (raw   (<span class="k">let</span> ((s (reduce <span class="f">#'+</span> values)))
+<span class="ln">45</span>                  (mapcar (<span class="k">lambda</span> (x)
+<span class="ln">46</span>                            (/ (* x total) s unit))
+<span class="ln">47</span>                          values)))
+<span class="ln">48</span>         (n     (length raw))
+<span class="ln">49</span>         (ints  (mapcar (<span class="k">lambda</span> (x)
+<span class="ln">50</span>                          (min hi (max lo (floor x))))
+<span class="ln">51</span>                        raw)))
+<span class="ln">52</span>    (<span class="k">assert</span> (&lt;= (* n lo) steps (* n hi)) (total)
+<span class="ln">53</span>            <span class="s">"~a units cannot be split into ~a values ~</span>
+<span class="ln">54</span><span class="s">             between ~a and ~a units."</span>
+<span class="ln">55</span>            steps n lo hi)
+<span class="ln">56</span>        (<span class="k">loop</span> <span class="k">for</span> rest = (- steps (reduce <span class="f">#'+</span> ints))
+<span class="ln">57</span>          <span class="k">for</span> moved = 0
+<span class="ln">58</span>          <span class="k">while</span> (/= rest 0)
+<span class="ln">59</span>          <span class="k">do</span> (<span class="k">let</span> ((err (mapcar <span class="f">#'-</span> raw ints)))
+<span class="ln">60</span>               (<span class="k">loop</span> <span class="k">for</span> i <span class="k">in</span> (sort (<span class="k">loop</span> <span class="k">for</span> k <span class="k">from</span> 0
+<span class="ln">61</span>                                          <span class="k">below</span> n
+<span class="ln">62</span>                                          <span class="k">collect</span> k)
+<span class="ln">63</span>                                    (<span class="k">if</span> (plusp rest)
+<span class="ln">64</span>                                        <span class="f">#'&gt;</span> <span class="f">#'&lt;</span>)
+<span class="ln">65</span>                                    <span class="kw">:key</span> (<span class="k">lambda</span> (k)
+<span class="ln">66</span>                                           (nth k err)))
+<span class="ln">67</span>                     <span class="k">while</span> (/= rest 0)
+<span class="ln">68</span>                     <span class="k">do</span> (<span class="k">let</span> ((d (<span class="k">if</span> (plusp rest) 1 -1)))
+<span class="ln">69</span>                          (<span class="k">when</span> (&lt;= lo (+ (nth i ints) d)
+<span class="ln">70</span>                                    hi)
+<span class="ln">71</span>                            (<span class="k">incf</span> (nth i ints) d)
+<span class="ln">72</span>                            (<span class="k">decf</span> rest d)
+<span class="ln">73</span>                            (<span class="k">incf</span> moved))))
+<span class="ln">74</span>               (<span class="k">when</span> (zerop moved)
+<span class="ln">75</span>                 (<span class="k">error</span> <span class="s">"~a units left over -- MIN/MAX ~</span>
+<span class="ln">76</span><span class="s">                         block any further correction."</span>
+<span class="ln">77</span>                        rest))))
+<span class="ln">78</span>    (mapcar (<span class="k">lambda</span> (i) (* i unit)) ints)))</pre>
+</details>
+<p class="gist">Takes any list of positive numbers, stretches it to the total, puts every value on the grid and repairs the rounding so that the sum is exact.</p>
+<h6 class="example">Worked example</h6>
+<pre>(fix-rounding '(1/4 1/8 1/4 3/4 1 3/8) 4
+              :quantize '(1 2 4))</pre>
+<ol class="steps" style="margin-top:26px">
+<li>
+<h5>Grid unit and the total in units</h5>
+<p>The grid is 1/4, so the total of 4 becomes <strong>16 units</strong>. From here on, the goal is simply “six whole numbers that add up to 16”.</p>
+<figure class="code"><figcaption>LINES 40–41</figcaption><pre>(unit  (grid-unit quantize))
+(steps (round (/ total unit)))</pre></figure>
+</li>
+<li>
+<h5>Shortest and longest value, in units</h5>
+<p><code>lo</code> is MIN in units, rounded <em>up</em> so no value can fall below MIN; it is never less than 1, so no value can become zero. <code>hi</code> is MAX in units, rounded <em>down</em> so no value can exceed MAX.</p>
+<p>Without MIN, <code>lo</code> is 1 unit. Without MAX, <code>hi</code> is the whole total. In the example neither is given: lo = 1, hi = 16.</p>
+<figure class="code"><figcaption>LINES 42–43</figcaption><pre>(lo (if min (max 1 (ceiling (/ min unit))) 1))
+(hi (if max (floor (/ max unit)) steps))</pre></figure>
+</li>
+<li>
+<h5>Stretch to the total and convert to units</h5>
+<p>Each value is multiplied by <var>total</var> ÷ <var>sum</var> and divided by the unit. Read it as two moves:</p>
+<div class="formula">raw = <var>x</var> · total ÷ sum ÷ unit
+        <small>× total ÷ sum keeps the proportions and makes the list add up to 4 (the input sums to 11/4). ÷ unit expresses the result in grid units.</small></div>
+<p>The raw values add up to exactly 16, but they are not whole numbers: 16/11, 8/11, 16/11 … ≈ 1.455, 0.727, 1.455 …</p>
+<figure class="code"><figcaption>LINES 44–47</figcaption><pre>(raw (let ((s (reduce #'+ values)))
+       (mapcar (lambda (x)
+                 (/ (* x total) s unit))
+               values)))</pre></figure>
+</li>
+<li>
+<h5>Round down, then keep inside lo…hi</h5>
+<p>Every raw value is rounded down with <code>floor</code>, then pushed up to <code>lo</code> or down to <code>hi</code> if needed. Rounding down means the list usually ends up a few units short, never over (except where a value was lifted to <code>lo</code>). In the example, 0.727 becomes 0 and is lifted to 1.</p>
+<figure class="code"><figcaption>LINES 49–51</figcaption><pre>(ints (mapcar (lambda (x)
+                (min hi (max lo (floor x))))
+              raw))</pre></figure>
+</li>
+<li>
+<h5>Can it work at all?</h5>
+<p>Six values of at least 1 unit need at least 6 units; six values of at most 16 units can hold up to 96. The target has to lie between:</p>
+<div class="formula"><var>n</var> · lo ≤ steps ≤ <var>n</var> · hi
+        <small>here: 6 ≤ 16 ≤ 96, so the repair in step 6 is guaranteed to succeed.</small></div>
+<p>If the test fails, no amount of moving units around could help, so the function stops with a message.</p>
+<figure class="code"><figcaption>LINE 52</figcaption><pre>(assert (&lt;= (* n lo) steps (* n hi)) (total) …)</pre></figure>
+</li>
+<li>
+<h5>Hand out the missing units</h5>
+<p><code>rest</code> is what is still missing: 16 − 14 = <strong>2 units</strong>. <code>err</code> is what each value lost by rounding (raw − ints): positive means it was rounded down, negative means it was lifted.</p>
+<p><strong>If rest is positive</strong>, the values are sorted by <code>err</code>, largest first, and each receives one unit, skipping any value already at <code>hi</code>, until rest is 0. <strong>If rest is negative</strong>, the order is reversed (most over-rounded first) and each gives one unit back, skipping values at <code>lo</code>.</p>
+<p>One pass gives each value at most one unit. If units are still left over, a new pass starts with freshly computed errors. If a whole pass moves nothing, the function stops with an error.</p>
+<p>This is the <em>largest remainder method</em> (the same idea used to share out parliament seats), with MIN and MAX added as limits.</p>
+<figure class="code"><figcaption>LINES 59–73, SLIGHTLY CONDENSED</figcaption><pre>(let ((err (mapcar #'- raw ints)))
+  (loop for i in (sort indices
+                       (if (plusp rest) #'&gt; #'&lt;)
+                       :key (lambda (k) (nth k err)))
+        while (/= rest 0)
+        do (let ((d (if (plusp rest) 1 -1)))
+             (when (&lt;= lo (+ (nth i ints) d) hi)
+               (incf (nth i ints) d)
+               (decf rest d)
+               (incf moved)))))</pre></figure>
+</li>
+<li>
+<h5>Back to ratios</h5>
+<p>Units × 1/4: (2 1 1 4 6 2) becomes <strong>(1/2 1/4 1/4 1 3/2 1/2)</strong>. The sum is 16/4 = 4, exactly, because it was built from whole numbers.</p>
+<figure class="code"><figcaption>LINE 78</figcaption><pre>(mapcar (lambda (i) (* i unit)) ints)</pre></figure>
+</li>
+</ol>
+<h6 class="example">The whole trace</h6>
+<div class="tbl">
+<table>
+<thead><tr><th>#</th><th>input</th><th>raw</th><th>floor</th><th>clamped</th><th>err</th><th>move</th><th>units</th><th>result</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1/4</td><td>1.455</td><td>1</td><td>1</td><td>+0.455</td><td class="moved">+1 (2nd)</td><td>2</td><td>1/2</td></tr>
+<tr><td>2</td><td>1/8</td><td>0.727</td><td>0</td><td class="lift">1</td><td>−0.273</td><td class="dim">·</td><td>1</td><td>1/4</td></tr>
+<tr><td>3</td><td>1/4</td><td>1.455</td><td>1</td><td>1</td><td>+0.455</td><td class="dim">·</td><td>1</td><td>1/4</td></tr>
+<tr><td>4</td><td>3/4</td><td>4.364</td><td>4</td><td>4</td><td>+0.364</td><td class="dim">·</td><td>4</td><td>1</td></tr>
+<tr><td>5</td><td>1</td><td>5.818</td><td>5</td><td>5</td><td>+0.818</td><td class="moved">+1 (1st)</td><td>6</td><td>3/2</td></tr>
+<tr><td>6</td><td>3/8</td><td>2.182</td><td>2</td><td>2</td><td>+0.182</td><td class="dim">·</td><td>2</td><td>1/2</td></tr>
+</tbody>
+<tfoot><tr><td>Σ</td><td>11/4</td><td>16</td><td>13</td><td>14</td><td></td><td>+2</td><td>16</td><td>4</td></tr></tfoot>
+</table>
+</div>
+<p class="tnote"><span class="key lift"></span>lifted to lo   <span class="key moved"></span>received a unit in step 6. Values 1 and 3 tie at +0.455; the first one won (see <a href="#fs-notes">notes</a> on ties). With <code>:quantize '(1 2 4 8)</code> the same input becomes 32 units, rest is 4, and the four largest errors each get a unit: (3/8 1/8 3/8 9/8 3/2 1/2).</p>
+<h6 class="example">When rest is negative, over several passes</h6>
+<pre>(fix-rounding '(1 1 1 1 1 20) 4
+              :quantize '(1 2 4 8) :min 1/4)</pre>
+<p style="margin-top:12px">Unit 1/8, 32 units, lo = 2. Raw values are 1.28 (five times) and 25.6. The five short ones round to 1 and are lifted to 2, the long one rounds to 25: that makes 35 units, so rest = −3. The short values are already at <code>lo</code> and cannot give anything back, so only the long value can, one unit per pass: 25 → 24 → 23 → 22. Result: <strong>(1/4 1/4 1/4 1/4 1/4 11/4)</strong>.</p>
+</section>
+<!-- ======================================================= -->
+<section id="fs-check-sum-range">
+<div class="sec-head">
+<div class="label">Guard</div>
+<h4>check-sum-range</h4>
+<div class="sig">(check-sum-range n total min max quantize)</div>
+</div>
+<details class="src" open="">
+<summary><span>Source · fit-sum-ratio.lisp, lines 80–91</span></summary>
+<pre><span class="ln">80</span>(<span class="k">defun</span> check-sum-range (n total min max quantize)
+<span class="ln">81</span>  <span class="s">"Early check -- fails before the bisection is run, and</span>
+<span class="ln">82</span><span class="s">reports the reachable range in ratios rather than in units."</span>
+<span class="ln">83</span>  (<span class="k">let*</span> ((unit  (grid-unit quantize))
+<span class="ln">84</span>         (lo    (max 1 (ceiling (/ min unit))))
+<span class="ln">85</span>         (hi    (floor (/ max unit)))
+<span class="ln">86</span>         (steps (round (/ total unit))))
+<span class="ln">87</span>    (<span class="k">assert</span> (&lt;= (* n lo) steps (* n hi)) (total)
+<span class="ln">88</span>            <span class="s">"Sum ~a not reachable: ~a values from ~a to ~a ~</span>
+<span class="ln">89</span><span class="s">             on a ~a grid give ~a ... ~a."</span>
+<span class="ln">90</span>            total n min max unit
+<span class="ln">91</span>            (* n lo unit) (* n hi unit))))</pre>
+</details>
+<p class="gist">Runs the “can it work at all?” test before any curve fitting starts, and explains a failure in ratios rather than in units.</p>
+<ol class="steps">
+<li>
+<h5>Same conversions as fix-rounding</h5>
+<p><code>unit</code>, <code>lo</code>, <code>hi</code> and <code>steps</code> are computed exactly as in steps 1–2 above. Here MIN and MAX must be numbers; <code>fit-sum</code> always passes its defaults 1/8 and 1.</p>
+</li>
+<li>
+<h5>Test the range</h5>
+<p>Again <var>n</var> · lo ≤ steps ≤ <var>n</var> · hi.</p>
+</li>
+<li>
+<h5>Report in musical terms</h5>
+<p>On failure, the smallest and largest reachable sums are converted back to ratios (<var>n</var> · lo · unit and <var>n</var> · hi · unit), so the message tells you what <em>is</em> possible.</p>
+<figure class="code"><figcaption>LINES 87–91</figcaption><pre>(assert (&lt;= (* n lo) steps (* n hi)) (total)
+        "Sum ~a not reachable: …"
+        total n min max unit
+        (* n lo unit) (* n hi unit))</pre></figure>
+</li>
+</ol>
+<h6 class="example">Examples</h6>
+<div class="tbl">
+<table>
+<thead><tr><th class="l">call</th><th>unit</th><th>lo</th><th>hi</th><th>steps</th><th>reachable</th><th class="l">outcome</th></tr></thead>
+<tbody>
+<tr><td>(fit-sum 7 8)</td><td>1/8</td><td>1</td><td>8</td><td>64</td><td>7/8 … 7</td><td class="l">fails: 7 values of at most 1 cannot reach 8</td></tr>
+<tr><td>(fit-sum 20 8)</td><td>1/8</td><td>1</td><td>8</td><td>64</td><td>5/2 … 20</td><td class="l">passes</td></tr>
+<tr><td>(fit-sum 100 200 …)*</td><td>1/4</td><td>2</td><td>12</td><td>800</td><td>50 … 300</td><td class="l">passes</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tnote">* the last line of the file: <code>:quantize '(1 2 4) :min 1/2 :max 3</code>. The comment on line 198 follows from the same test: with total 8, MIN 1/8, MAX 1 on an eighth grid, <var>n</var> · 1 ≤ 64 ≤ <var>n</var> · 8, so <var>n</var> can be anything from 8 to 64.</p>
+</section>
+<!-- ======================================================= -->
+<section id="fs-fit-sum">
+<div class="sec-head">
+<div class="label">Variant A · plain Common Lisp</div>
+<h4>fit-sum</h4>
+<div class="sig">(fit-sum n total &amp;key min max quantize shape) → ratios</div>
+</div>
+<details class="src" open="">
+<summary><span>Source · fit-sum-ratio.lisp, lines 93–134</span></summary>
+<pre><span class="ln">93</span><span class="c">;;; --------------------------------------------------------</span>
+<span class="ln">94</span><span class="c">;;; Variant A -- plain Common Lisp</span>
+<span class="ln">95</span><span class="c">;;;</span>
+<span class="ln">96</span><span class="c">;;; Normalise the contour to 0.0 ... 1.0, then</span>
+<span class="ln">97</span><span class="c">;;;   value = min + (max - min) * s^gamma</span>
+<span class="ln">98</span><span class="c">;;; s=0 always gives min, s=1 always max -- the extremes</span>
+<span class="ln">99</span><span class="c">;;; do not depend on gamma. Gamma changes only the</span>
+<span class="ln">100</span><span class="c">;;; curvature and with it the sum, and is tuned to the</span>
+<span class="ln">101</span><span class="c">;;; target sum by bisection. fix-rounding then does the</span>
+<span class="ln">102</span><span class="c">;;; last, exact step onto the grid.</span>
+<span class="ln">103</span><span class="c">;;; --------------------------------------------------------</span>
+<span class="ln">104</span>
+<span class="ln">105</span>(<span class="k">defun</span> fit-sum (n total &amp;key (min 1/8) (max 1)
+<span class="ln">106</span>                             (quantize '(1 2 4 8)) shape)
+<span class="ln">107</span>  <span class="s">"N ratios with sum TOTAL, smallest value MIN, largest</span>
+<span class="ln">108</span><span class="s">value MAX, all lying on the QUANTIZE grid.</span>
+<span class="ln">109</span><span class="s">SHAPE is any contour of length N;</span>
+<span class="ln">110</span><span class="s">default: (half-sine n 1 :phase 180)."</span>
+<span class="ln">111</span>  (check-sum-range n total min max quantize)
+<span class="ln">112</span>  (<span class="k">let*</span> ((raw (<span class="k">or</span> shape (half-sine n 1 <span class="kw">:phase</span> 180)))
+<span class="ln">113</span>         (a (reduce <span class="f">#'min</span> raw))
+<span class="ln">114</span>         (b (reduce <span class="f">#'max</span> raw))
+<span class="ln">115</span>         (s (<span class="k">if</span> (= a b)
+<span class="ln">116</span>                (make-list n <span class="kw">:initial-element</span> 0.5d0)
+<span class="ln">117</span>                (mapcar (<span class="k">lambda</span> (x)
+<span class="ln">118</span>                          (coerce (/ (- x a) (- b a))
+<span class="ln">119</span>                                  'double-float))
+<span class="ln">120</span>                        raw)))
+<span class="ln">121</span>         (curve (<span class="k">lambda</span> (g)
+<span class="ln">122</span>                  (mapcar (<span class="k">lambda</span> (x)
+<span class="ln">123</span>                            (+ min (* (- max min)
+<span class="ln">124</span>                                      (expt x g))))
+<span class="ln">125</span>                          s)))
+<span class="ln">126</span>         (gamma (<span class="k">let</span> ((g1 1d-4) (g2 1d4))
+<span class="ln">127</span>                  (<span class="k">dotimes</span> (i 200 (sqrt (* g1 g2)))
+<span class="ln">128</span>                    (<span class="k">let</span> ((m (sqrt (* g1 g2))))
+<span class="ln">129</span>                      (<span class="k">if</span> (&gt; (reduce <span class="f">#'+</span> (funcall curve m))
+<span class="ln">130</span>                             total)
+<span class="ln">131</span>                          (<span class="k">setf</span> g1 m)
+<span class="ln">132</span>                          (<span class="k">setf</span> g2 m)))))))
+<span class="ln">133</span>    (fix-rounding (funcall curve gamma) total
+<span class="ln">134</span>                  <span class="kw">:quantize</span> quantize <span class="kw">:min</span> min <span class="kw">:max</span> max)))</pre>
+</details>
+<p class="gist">Follows the contour: high points become long values, low points short ones. It finds how strongly the contour has to be bent for the sum to come out right, then lets fix-rounding land it on the grid.</p>
+<h6 class="example">Worked example</h6>
+<pre>(fit-sum 8 4 :shape '(2 5 8 7 4 1 0 3))
+<span class="c">;; defaults: :min 1/8 :max 1 :quantize '(1 2 4 8)</span></pre>
+<ol class="steps" style="margin-top:26px">
+<li>
+<h5>Check the range</h5>
+<p><code>check-sum-range</code> first. Eighth grid, total 4 = 32 units, lo = 1, hi = 8: 8 ≤ 32 ≤ 64, so it can work.</p>
+<figure class="code"><figcaption>LINE 111</figcaption><pre>(check-sum-range n total min max quantize)</pre></figure>
+</li>
+<li>
+<h5>Take the contour</h5>
+<p>Either your <code>:shape</code>, or <code>(half-sine n 1 :phase 180)</code> — the Opusmodus generator for a half sine wave of length <var>n</var> and amplitude 1, where <code>:phase</code> sets the point at which the wave starts. Only the <em>shape</em> of the contour matters; its actual numbers are thrown away in the next step.</p>
+<figure class="code"><figcaption>LINE 112</figcaption><pre>(raw (or shape (half-sine n 1 :phase 180)))</pre></figure>
+</li>
+<li>
+<h5>Normalise to 0…1</h5>
+<p>Find the lowest point <var>a</var> (here 0) and the highest <var>b</var> (here 8), then rescale every point:</p>
+<div class="formula"><var>s</var> = (<var>x</var> − <var>a</var>) ÷ (<var>b</var> − <var>a</var>)
+        <small>(2 5 8 7 4 1 0 3) → (0.25 0.625 1 0.875 0.5 0.125 0 0.375)</small></div>
+<p>The lowest point is now always 0 and the highest always 1. The values are turned into double floats, because the next step raises them to fractional powers, which cannot be exact ratios anyway. A completely flat contour (<var>a</var> = <var>b</var>) would mean dividing by zero, so every point simply gets 0.5.</p>
+<figure class="code"><figcaption>LINES 113–120</figcaption><pre>(a (reduce #'min raw))
+(b (reduce #'max raw))
+(s (if (= a b)
+       (make-list n :initial-element 0.5d0)
+       (mapcar (lambda (x)
+                 (coerce (/ (- x a) (- b a))
+                         'double-float))
+               raw)))</pre></figure>
+</li>
+<li>
+<h5>Bend the contour between MIN and MAX</h5>
+<div class="formula">value = min + (max − min) · <var>s</var><sup>γ</sup></div>
+<p>Where <var>s</var> = 0 the value is always MIN; where <var>s</var> = 1 it is always MAX, whatever γ is. γ (gamma) only bends what lies in between. With γ = 1 the mapping is a straight line. With γ &gt; 1 the in-between values sag towards MIN (0.5² = 0.25); with γ &lt; 1 they bulge towards MAX (0.5<sup>0.5</sup> ≈ 0.71).</p>
+<p>Because every in-between value gets smaller as γ grows, the sum gets smaller too — steadily, never jumping back. γ is a single dial that turns in one direction, and that is what makes the search in step 5 possible.</p>
+<figure class="code"><figcaption>LINES 121–125</figcaption><pre>(curve (lambda (g)
+         (mapcar (lambda (x)
+                   (+ min (* (- max min)
+                             (expt x g))))
+                 s)))</pre></figure>
+<div class="tbl">
+<table>
+<thead><tr><th>s</th><th><span class="nc">γ</span> = 0.5</th><th><span class="nc">γ</span> = 1</th><th><span class="nc">γ</span> = 2</th><th><span class="nc">γ</span> = 3</th></tr></thead>
+<tbody>
+<tr><td>0.250</td><td>0.562</td><td>0.344</td><td>0.180</td><td>0.139</td></tr>
+<tr><td>0.625</td><td>0.817</td><td>0.672</td><td>0.467</td><td>0.339</td></tr>
+<tr><td>1.000</td><td>1.000</td><td>1.000</td><td>1.000</td><td>1.000</td></tr>
+<tr><td>0.875</td><td>0.943</td><td>0.891</td><td>0.795</td><td>0.711</td></tr>
+<tr><td>0.500</td><td>0.744</td><td>0.562</td><td>0.344</td><td>0.234</td></tr>
+<tr><td>0.125</td><td>0.434</td><td>0.234</td><td>0.139</td><td>0.127</td></tr>
+<tr><td>0.000</td><td>0.125</td><td>0.125</td><td>0.125</td><td>0.125</td></tr>
+<tr><td>0.375</td><td>0.661</td><td>0.453</td><td>0.248</td><td>0.171</td></tr>
+</tbody>
+<tfoot><tr><td>sum</td><td>5.287</td><td>4.281</td><td>3.297</td><td>2.846</td></tr></tfoot>
+</table>
+</div>
+<p class="tnote">The target is 4, so γ must lie somewhere between 1 and 2.</p>
+</li>
+<li>
+<h5>Find γ by halving the search range</h5>
+<p>The search starts with γ between 0.0001 and 10000. Each round tries the middle, measures the sum and keeps the half that must contain the answer:</p>
+<p><strong>Sum too big</strong> → more bending needed → raise the lower limit (<code>g1 := m</code>). <strong>Otherwise</strong> → lower the upper limit (<code>g2 := m</code>).</p>
+<p>The “middle” is the <em>geometric</em> mean √(g1 · g2), not the ordinary average. γ works by multiplication: 0.5 and 2 bend equally strongly in opposite directions. The ordinary average of 0.0001 and 10000 would be 5000, a useless first guess; the geometric mean is 1, a straight line.</p>
+<figure class="code"><figcaption>LINES 126–132</figcaption><pre>(gamma (let ((g1 1d-4) (g2 1d4))
+         (dotimes (i 200 (sqrt (* g1 g2)))
+           (let ((m (sqrt (* g1 g2))))
+             (if (&gt; (reduce #'+ (funcall curve m))
+                    total)
+                 (setf g1 m)
+                 (setf g2 m))))))</pre></figure>
+<div class="tbl">
+<table>
+<thead><tr><th>round</th><th>g1</th><th>g2</th><th>m = √(g1·g2)</th><th>sum at m</th><th class="l">decision</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>0.0001</td><td>10000</td><td>1.000</td><td>4.281</td><td class="l">too big → g1 := 1.000</td></tr>
+<tr><td>2</td><td>1.000</td><td>10000</td><td>100.0</td><td>1.875</td><td class="l">too small → g2 := 100.0</td></tr>
+<tr><td>3</td><td>1.000</td><td>100.0</td><td>10.00</td><td>2.114</td><td class="l">too small → g2 := 10.00</td></tr>
+<tr><td>4</td><td>1.000</td><td>10.00</td><td>3.162</td><td>2.796</td><td class="l">too small → g2 := 3.162</td></tr>
+<tr><td>5</td><td>1.000</td><td>3.162</td><td>1.778</td><td>3.449</td><td class="l">too small → g2 := 1.778</td></tr>
+<tr><td>6</td><td>1.000</td><td>1.778</td><td>1.334</td><td>3.851</td><td class="l">too small → g2 := 1.334</td></tr>
+<tr><td>7</td><td>1.000</td><td>1.334</td><td>1.155</td><td>4.064</td><td class="l">too big → g1 := 1.155</td></tr>
+<tr><td>8</td><td>1.155</td><td>1.334</td><td>1.241</td><td>3.957</td><td class="l">too small → g2 := 1.241</td></tr>
+<tr><td class="dim">…</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="l dim"></td></tr>
+<tr><td>200</td><td colspan="2"></td><td>1.2054</td><td>4.0000000000</td><td class="l">done</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tnote">In round 2 the sum is 1.875: with γ = 100 every value except the peak collapses to MIN (7 × 1/8 + 1). 200 rounds are far more than needed; double floats stop improving after about 60. The sum is now very close to 4, but still a float, not exact.</p>
+</li>
+<li>
+<h5>Snap to the grid</h5>
+<p>The bent values go to <code>fix-rounding</code> with the same quantize, MIN and MAX. Because their sum is already ≈ 4, the stretch in step 3 of fix-rounding changes almost nothing; the real work is rounding and repair: the floors add up to 29 of 32 units, so the three largest errors (values 2, 4 and 6) each receive one unit.</p>
+<figure class="code"><figcaption>LINES 133–134</figcaption><pre>(fix-rounding (funcall curve gamma) total
+              :quantize quantize :min min :max max)</pre></figure>
+</li>
+</ol>
+<h6 class="example">The whole trace</h6>
+<div class="tbl">
+<table>
+<thead><tr><th>#</th><th>contour</th><th>s</th><th>bent (<span class="nc">γ</span> 1.2054)</th><th>units</th><th>floor</th><th>err</th><th>move</th><th>result</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>2</td><td>0.250</td><td>0.290</td><td>2.316</td><td>2</td><td>0.316</td><td class="dim">·</td><td>1/4</td></tr>
+<tr><td>2</td><td>5</td><td>0.625</td><td>0.622</td><td>4.972</td><td>4</td><td>0.972</td><td class="moved">+1</td><td>5/8</td></tr>
+<tr><td>3</td><td>8</td><td>1.000</td><td>1.000</td><td>8.000</td><td>8</td><td>0.000</td><td class="dim">·</td><td>1</td></tr>
+<tr><td>4</td><td>7</td><td>0.875</td><td>0.870</td><td>6.959</td><td>6</td><td>0.959</td><td class="moved">+1</td><td>7/8</td></tr>
+<tr><td>5</td><td>4</td><td>0.500</td><td>0.504</td><td>4.035</td><td>4</td><td>0.035</td><td class="dim">·</td><td>1/2</td></tr>
+<tr><td>6</td><td>1</td><td>0.125</td><td>0.196</td><td>1.571</td><td>1</td><td>0.571</td><td class="moved">+1</td><td>1/4</td></tr>
+<tr><td>7</td><td>0</td><td>0.000</td><td>0.125</td><td>1.000</td><td>1</td><td>0.000</td><td class="dim">·</td><td>1/8</td></tr>
+<tr><td>8</td><td>3</td><td>0.375</td><td>0.393</td><td>3.146</td><td>3</td><td>0.146</td><td class="dim">·</td><td>3/8</td></tr>
+</tbody>
+<tfoot><tr><td>Σ</td><td></td><td></td><td>4.000</td><td>32</td><td>29</td><td></td><td>+3</td><td>4</td></tr></tfoot>
+</table>
+</div>
+<figure class="ruler-fig">
+<div class="ruler-scroll">
+<div aria-label="Contour 2 5 8 7 4 1 0 3 above the resulting durations 1/4 5/8 1 7/8 1/2 1/4 1/8 3/8 on a grid of 32 eighths" class="ruler" role="img">
+<span class="cbar" style="grid-column: span 2"><i style="height:14px"></i></span>
+<span class="cbar" style="grid-column: span 5"><i style="height:35px"></i></span>
+<span class="cbar" style="grid-column: span 8"><i style="height:56px"></i></span>
+<span class="cbar" style="grid-column: span 7"><i style="height:49px"></i></span>
+<span class="cbar" style="grid-column: span 4"><i style="height:28px"></i></span>
+<span class="cbar" style="grid-column: span 2"><i style="height:7px"></i></span>
+<span class="cbar" style="grid-column: span 1"><i style="height:3px"></i></span>
+<span class="cbar" style="grid-column: span 3"><i style="height:21px"></i></span>
+<div class="blk a" style="grid-column: span 2">1/4</div>
+<div class="blk b" style="grid-column: span 5">5/8</div>
+<div class="blk a" style="grid-column: span 8">1</div>
+<div class="blk b" style="grid-column: span 7">7/8</div>
+<div class="blk a" style="grid-column: span 4">1/2</div>
+<div class="blk b" style="grid-column: span 2">1/4</div>
+<div class="blk a" style="grid-column: span 1">1/8</div>
+<div class="blk b" style="grid-column: span 3">3/8</div>
+<span class="tk bar"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span>
+<span class="tk bar"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span>
+<span class="tk bar"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span>
+<span class="tk bar"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk w-end"></span>
+<span class="bn">1</span><span class="bn">2</span><span class="bn">3</span><span class="bn">4</span>
+</div>
+</div>
+<figcaption>Top: the contour. Below: the durations it became, laid end to end on 32 eighth-units. Read as OMN lengths (1 = whole note) this is four 4/4 bars, numbered underneath. The peak (8) got MAX, the lowest point (0) got MIN.</figcaption>
+</figure>
+</section>
+<!-- ======================================================= -->
+<section id="fs-fit-sum-om">
+<div class="sec-head">
+<div class="label">Variant B · with Opusmodus functions</div>
+<h4>fit-sum-om</h4>
+<div class="sig">(fit-sum-om n total &amp;key min max quantize shape resolution) → ratios</div>
+</div>
+<details class="src" open="">
+<summary><span>Source · fit-sum-ratio.lisp, lines 136–172</span></summary>
+<pre><span class="ln">136</span><span class="c">;;; --------------------------------------------------------</span>
+<span class="ln">137</span><span class="c">;;; Variant B -- with Opusmodus functions</span>
+<span class="ln">138</span><span class="c">;;;</span>
+<span class="ln">139</span><span class="c">;;; The same computation, but here the original chain does</span>
+<span class="ln">140</span><span class="c">;;; the work: gen-transition supplies the value table from</span>
+<span class="ln">141</span><span class="c">;;; MIN to MAX (its fourth parameter, the exponent, is the</span>
+<span class="ln">142</span><span class="c">;;; curvature control), vector-map maps the contour onto it.</span>
+<span class="ln">143</span><span class="c">;;; Only the exponent has to be found.</span>
+<span class="ln">144</span><span class="c">;;; RESOLUTION is nothing but the fineness of that table --</span>
+<span class="ln">145</span><span class="c">;;; the grid of the result comes from QUANTIZE.</span>
+<span class="ln">146</span><span class="c">;;; --------------------------------------------------------</span>
+<span class="ln">147</span>
+<span class="ln">148</span>(<span class="k">defun</span> fit-sum-om (n total &amp;key (min 1/8) (max 1)
+<span class="ln">149</span>                                (quantize '(1 2 4 8)) shape
+<span class="ln">150</span>                                (resolution 1000))
+<span class="ln">151</span>  (check-sum-range n total min max quantize)
+<span class="ln">152</span>  (<span class="k">let*</span> ((sh (<span class="k">or</span> shape (half-sine n 1 <span class="kw">:phase</span> 180)))
+<span class="ln">153</span>         (vals (<span class="k">lambda</span> (e)
+<span class="ln">154</span>                 (vector-map (gen-transition
+<span class="ln">155</span>                              (float min) (float max)
+<span class="ln">156</span>                              resolution e)
+<span class="ln">157</span>                             sh)))
+<span class="ln">158</span>         (total-at (<span class="k">lambda</span> (e)
+<span class="ln">159</span>                     (reduce <span class="f">#'+</span> (funcall vals e))))
+<span class="ln">160</span>         <span class="c">;; determine the direction -- independent of the</span>
+<span class="ln">161</span>         <span class="c">;; exponent convention</span>
+<span class="ln">162</span>         (down (&gt; (funcall total-at 0.01)
+<span class="ln">163</span>                  (funcall total-at 100.0)))
+<span class="ln">164</span>         (e (<span class="k">let</span> ((a 0.01) (b 100.0))
+<span class="ln">165</span>              (<span class="k">dotimes</span> (i 100 (sqrt (* a b)))
+<span class="ln">166</span>                (<span class="k">let</span> ((m (sqrt (* a b))))
+<span class="ln">167</span>                  (<span class="k">if</span> (eq (&gt; (funcall total-at m) total)
+<span class="ln">168</span>                          down)
+<span class="ln">169</span>                      (<span class="k">setf</span> a m)
+<span class="ln">170</span>                      (<span class="k">setf</span> b m)))))))
+<span class="ln">171</span>    (fix-rounding (funcall vals e) total
+<span class="ln">172</span>                  <span class="kw">:quantize</span> quantize <span class="kw">:min</span> min <span class="kw">:max</span> max)))</pre>
+</details>
+<p class="gist">Does the same job, but lets Opusmodus do the bending: a value table plus a lookup. Only the exponent has to be found.</p>
+<ol class="steps">
+<li>
+<h5>Check the range and take the contour</h5>
+<p>Identical to steps 1–2 of <code>fit-sum</code>. The contour is not normalised by hand here; the lookup in the next step takes care of that.</p>
+<figure class="code"><figcaption>LINES 151–152</figcaption><pre>(check-sum-range n total min max quantize)
+(sh (or shape (half-sine n 1 :phase 180)))</pre></figure>
+</li>
+<li>
+<h5>Build a value table and look the contour up in it</h5>
+<p><code>gen-transition</code> produces a list of <code>resolution</code> (1000) numbers running from MIN to MAX; its fourth argument, the exponent <var>e</var>, sets the curvature, as the file’s comment describes. <code>vector-map</code> then maps the contour onto that list: the lowest contour point picks the first entry (MIN), the highest picks the last (MAX), everything in between proportionally.</p>
+<p>That is the <var>s</var><sup>γ</sup> curve of <code>fit-sum</code>, in lookup form. <code>resolution</code> only sets how fine the table is (999 steps between MIN and MAX); the rhythmic grid still comes from <code>quantize</code>.</p>
+<figure class="code"><figcaption>LINES 153–157</figcaption><pre>(vals (lambda (e)
+        (vector-map (gen-transition
+                     (float min) (float max)
+                     resolution e)
+                    sh)))</pre></figure>
+</li>
+<li>
+<h5>The sum as a function of the exponent</h5>
+<p><code>total-at</code> builds the values for a given <var>e</var> and adds them up. This is the quantity the search has to steer to <var>total</var>.</p>
+<figure class="code"><figcaption>LINES 158–159</figcaption><pre>(total-at (lambda (e)
+            (reduce #'+ (funcall vals e))))</pre></figure>
+</li>
+<li>
+<h5>Find out which way the dial turns</h5>
+<p>The sums at a very small (0.01) and a very large (100) exponent are compared. <code>down</code> is <code>T</code> if a larger exponent gives a smaller sum. Asking the function instead of assuming means the code works however <code>gen-transition</code> interprets its exponent.</p>
+<figure class="code"><figcaption>LINES 162–163</figcaption><pre>(down (&gt; (funcall total-at 0.01)
+         (funcall total-at 100.0)))</pre></figure>
+</li>
+<li>
+<h5>Halve the search range</h5>
+<p>The same geometric halving as in <code>fit-sum</code>, between 0.01 and 100, for 100 rounds. The decision is packed into one line: <code>(eq (&gt; sum total) down)</code> asks “do both answers agree?”. When they agree, the exponent has to go up (<code>a := m</code>); otherwise down (<code>b := m</code>).</p>
+<figure class="code"><figcaption>LINES 164–170</figcaption><pre>(e (let ((a 0.01) (b 100.0))
+     (dotimes (i 100 (sqrt (* a b)))
+       (let ((m (sqrt (* a b))))
+         (if (eq (&gt; (funcall total-at m) total)
+                 down)
+             (setf a m)
+             (setf b m))))))</pre></figure>
+<div class="tbl truth">
+<table>
+<thead><tr><th class="l">down</th><th class="l">sum &gt; total?</th><th class="l">eq gives</th><th class="l">action</th><th class="l">because</th></tr></thead>
+<tbody>
+<tr><td>T</td><td class="l">yes</td><td class="l">T</td><td class="l">a := m</td><td class="l">a larger exponent lowers the sum</td></tr>
+<tr><td>T</td><td class="l">no</td><td class="l">NIL</td><td class="l">b := m</td><td class="l">a smaller exponent raises it</td></tr>
+<tr><td>NIL</td><td class="l">yes</td><td class="l">NIL</td><td class="l">b := m</td><td class="l">a smaller exponent lowers the sum</td></tr>
+<tr><td>NIL</td><td class="l">no</td><td class="l">T</td><td class="l">a := m</td><td class="l">a larger exponent raises it</td></tr>
+</tbody>
+</table>
+</div>
+</li>
+<li>
+<h5>Snap to the grid</h5>
+<p>Exactly as in <code>fit-sum</code>: the looked-up values go to <code>fix-rounding</code>.</p>
+<figure class="code"><figcaption>LINES 171–172</figcaption><pre>(fix-rounding (funcall vals e) total
+              :quantize quantize :min min :max max)</pre></figure>
+</li>
+</ol>
+<h6 class="example">Tested with stand-ins</h6>
+<p>With a stand-in <code>gen-transition</code> (MIN + (MAX − MIN) · (i/999)<sup>e</sup>) and a proportional <code>vector-map</code>, the example contour gave <strong>(1/4 5/8 1 7/8 1/2 1/4 1/8 3/8)</strong> — identical to <code>fit-sum</code> — and the same result again when the stand-in’s exponent was reversed, which confirms the direction test. With the real Opusmodus functions the two variants can differ slightly, because <code>gen-transition</code>’s curve need not be exactly <var>s</var><sup>γ</sup>. The single-float search limits (0.01, 100.0) are less precise than <code>fit-sum</code>’s doubles, which fix-rounding makes irrelevant.</p>
+</section>
+<!-- ======================================================= -->
+<section id="fs-notes">
+<div class="sec-head">
+<div class="label">Review</div>
+<h4 class="serif">Things worth knowing</h4>
+</div>
+<p>The sum is exact in every case tested. These points concern edge cases and wording, not the core calculation.</p>
+<div class="w-notes">
+<div class="w-note">
+<h5>MIN and MAX are limits, not promises</h5>
+<p>The docstring says “smallest value MIN, largest value MAX”. Every value stays inside those limits, but they do not always <em>appear</em>. The curve pins every lowest contour point to MIN and every highest one to MAX. With <var>c</var><sub>0</sub> lowest and <var>c</var><sub>1</sub> highest points, bending can only reach sums between</p>
+<div class="formula">(<var>n</var> − <var>c</var><sub>1</sub>) · min + <var>c</var><sub>1</sub> · max  and  <var>c</var><sub>0</sub> · min + (<var>n</var> − <var>c</var><sub>0</sub>) · max</div>
+<p>If the target lies outside, γ runs to the end of its search range and fix-rounding has to shorten the longest or lengthen the shortest values. Example: <code>(fit-sum 20 19 :shape '(0 1 2 … 9 9 … 2 1 0))</code> gives first and last values of 1/2, not 1/8. In a test with 2000 random contours (13 levels, <var>n</var> from 8 to 64, total 8) the sum was exact every time; MAX was missing in 741 results and MIN in 38, and every one of those cases lay outside this range. Contours with many repeated top or bottom values are affected most. At the ends of the <var>n</var> range (8 or 64 for total 8) every value is forced to MAX or MIN and the contour disappears entirely.</p>
+</div>
+<div class="w-note">
+<h5>A total that is not on the grid is rounded silently</h5>
+<p><code>steps</code> is <code>(round (/ total unit))</code>. <code>(fix-rounding '(1 2 3) 4.1 :quantize '(1 2 4))</code> returns values summing to 4, and a total of 7/8 on a quarter grid gives 1 (3.5 units round to the even 4). A guard after line 41 would make this visible:</p>
+<pre>(assert (= steps (/ total unit)) ()
+        "Total ~a is not on the ~a grid."
+        total unit)</pre>
+</div>
+<div class="w-note">
+<h5>Ties depend on the Lisp</h5>
+<p>Common Lisp’s <code>sort</code> does not promise to keep equal elements in their original order. SBCL happens to (value 1 beat value 3 in the fix-rounding trace), but another implementation may not. For identical results everywhere, use <code>stable-sort</code> on line 60:</p>
+<pre>(stable-sort (loop for k from 0 below n collect k)
+             (if (plusp rest) #'&gt; #'&lt;)
+             :key (lambda (k) (nth k err)))</pre>
+</div>
+<div class="w-note">
+<h5>The “units left over” error can never fire</h5>
+<p>Once the assert on line 52 has passed and rest is positive, the values sum to less than steps ≤ <var>n</var> · hi, so at least one of them is below <code>hi</code> and can take a unit; the mirror argument holds for negative rest. Every pass therefore moves something. The error on lines 74–77 is a harmless safety net.</p>
+</div>
+<div class="w-note">
+<h5>The assert restart cannot fix the total</h5>
+<p>Both asserts name <code>(total)</code> as a place, so the debugger offers to enter a new total. But the test uses <code>steps</code>, which was computed before the assert and is not recomputed, so the new value is ignored and the assert fails again. Writing <code>()</code> instead of <code>(total)</code> avoids the misleading offer.</p>
+</div>
+<div class="w-note">
+<h5>“Everything stays rational” — at the ends</h5>
+<p>The header comment holds for <code>fix-rounding</code> with ratio input, and for every final result. Inside <code>fit-sum</code> and <code>fit-sum-om</code> the curve is computed in floats; the exactness comes from counting whole units at the end.</p>
+</div>
+<div class="w-note">
+<h5>Which note value is 1?</h5>
+<p>Line 186 reads <code>(fit-sum 20 8)</code> as “8 quarters (two 4/4 bars), 1/8 … 1, on an eighth grid”. In OMN lengths 1 is a whole note, so <code>make-omn</code> on line 217 will read the result as eight whole notes — eight 4/4 bars, with values from an eighth to a whole note. That matches “eighth grid” but not “two 4/4 bars”. If two bars were intended, the result needs scaling by 1/4 before it goes into the score.</p>
+</div>
+</div>
+<footer class="src">
+<p><span class="label">Method</span> Every number on this page comes from running the file’s functions in SBCL 2.2.9, with contours given explicitly.</p>
+<p><span class="label">Sources</span> <code>half-sine</code> parameters: <a href="https://opusmodus.com/forums/topic/856-opusmodus-1222215/">Opusmodus 1.2 release notes</a>. <code>gen-transition</code> and <code>vector-map</code> are described as the file’s own comments use them; no public reference page was found to confirm further details.</p>
+</footer>
+</section>
+  </div>
+</details>
 
   <!-- 2.3 -->
   <h3 id="om-rhythmus"><span class="n">2.3</span><span lang="de">Rhythmus ableiten</span><span lang="en">Deriving the rhythm</span></h3>
@@ -870,13 +1724,504 @@ footer .sep { color: var(--muted); margin: 0 .4rem; }
 
 (setf transp-env '(0 2 10 2 20 3 30 4 40 3 50 6
                    60 4 70 0 80 3 90 1 100 2))</code></pre>
-  <p lang="de"><code>integer-transpose</code> addiert beide Werte; <code>matrix-transpose</code> ordnet das Ergebnis zu neun Verläufen von hoch nach tief (Liste <code>voice-ids</code>). Eine Fassung in reinem Common Lisp enthält <a href="https://github.com/bornhoeft/ab-rubin/blob/main/opmo/functions/lisp/spread-develop.lisp">spread-develop.lisp</a>; Erklärung auf der Seite <a href="opmo/functions/lisp/inside-spread-develop.html">Inside spread-develop</a>.</p>
-  <p lang="en"><code>integer-transpose</code> adds the two values; <code>matrix-transpose</code> arranges the result into nine paths from high to low (list <code>voice-ids</code>). A plain Common Lisp version is in <a href="https://github.com/bornhoeft/ab-rubin/blob/main/opmo/functions/lisp/spread-develop.lisp">spread-develop.lisp</a>; explanation on the page <a href="opmo/functions/lisp/inside-spread-develop.html">Inside spread-develop</a>.</p>
+  <p lang="de"><code>integer-transpose</code> addiert beide Werte; <code>matrix-transpose</code> ordnet das Ergebnis zu neun Verläufen von hoch nach tief (Liste <code>voice-ids</code>).</p>
+  <p lang="de"><code>spread-develop</code> ist in <code>rubin.opmo</code> definiert. <a href="https://github.com/bornhoeft/ab-rubin/blob/main/opmo/functions/lisp/spread-develop.lisp">spread-develop.lisp</a> enthält dieselbe Funktion als Variante&nbsp;A (<code>spread-develop-om</code>, mit Opusmodus-Funktionen) und als Variante&nbsp;B in reinem Common Lisp. Die <a href="#walk-spread-develop">Code-Erläuterung</a> unten beschreibt beide.</p>
+  <p lang="en"><code>integer-transpose</code> adds the two values; <code>matrix-transpose</code> arranges the result into nine paths from high to low (list <code>voice-ids</code>).</p>
+  <p lang="en"><code>spread-develop</code> is defined in <code>rubin.opmo</code>. <a href="https://github.com/bornhoeft/ab-rubin/blob/main/opmo/functions/lisp/spread-develop.lisp">spread-develop.lisp</a> contains the same function as variant&nbsp;A (<code>spread-develop-om</code>, with Opusmodus functions) and as variant&nbsp;B in plain Common Lisp. The <a href="#walk-spread-develop">code walkthrough</a> below explains both.</p>
   <figure class="narrow">
     <div class="frame"><img src="opmo/img/transp-env-spread.png" width="1344" height="614" loading="lazy" alt="Line chart of the transposition envelope (peak at event 50) and the spread envelope (peak at event 70)."></div>
     <figcaption lang="de"><b>Abb.&nbsp;6</b> Transposition (blau) und Spreizung (orange) über die 100 Ereignisse.</figcaption>
     <figcaption lang="en"><b>Fig.&nbsp;6</b> Transposition (blue) and spread (orange) over the 100 events.</figcaption>
   </figure>
+<details class="walk" id="walk-spread-develop">
+  <summary><span class="walk-t">Inside spread-develop</span><span class="walk-s" lang="en">Code walkthrough of <code>spread-develop.lisp</code></span><span class="walk-s" lang="de">Code-Erläuterung zu <code>spread-develop.lisp</code> (englisch)</span></summary>
+  <div class="walk-body">
+<div class="note" lang="en"><p class="note-t">Note</p><p>Differences in <i>Rubin</i>: <code>rubin.opmo</code> defines <code>spread-develop</code> itself; its definition corresponds to variant A (<code>spread-develop-om</code>) below. The piece calls it with 100 events and <code>:variance 0.02</code>, and its transposition envelope ends <code>… 70 0 80 3 90 1 100 2</code>. For Pure Data, <code>rubin.opmo</code> writes the IDs themselves to <code>ch-1.txt</code> … <code>ch-9.txt</code> (section 2.6); the step “Pitches for the score, partials for Pd” below is taken from <code>names.opmo</code>.</p></div><div class="note" lang="de"><p class="note-t">Hinweis</p><p>Unterschiede in <i>Rubin</i>: <code>rubin.opmo</code> definiert <code>spread-develop</code> selbst; die Definition entspricht Variante A (<code>spread-develop-om</code>) unten. Das Stück ruft sie mit 100 Ereignissen und <code>:variance 0.02</code> auf; die Transpositionskurve endet mit <code>… 70 0 80 3 90 1 100 2</code>. Für Pure Data schreibt <code>rubin.opmo</code> die IDs selbst in <code>ch-1.txt</code> … <code>ch-9.txt</code> (Abschnitt 2.6); der Schritt „Pitches for the score, partials for Pd“ unten stammt aus <code>names.opmo</code>. Die folgende Erläuterung ist englisch.</p></div>
+<header class="w-intro">
+<div class="label">Code walkthrough</div>
+
+<p class="lede">A development in which the IDs are spread: nine voices open out from a unison, widen, and draw together again above a moving transposition. Every step of the original <code>spread-develop-om</code>, the new plain Common Lisp <code>spread-develop</code>, and the chain that turns the rows into voice IDs — positions in a pitch material of 33 piano notes taken from the harmonic series on G-1.</p>
+<p class="meta">Traced in SBCL 2.2.9 with 11 events. The Opusmodus functions (<code>gen-integer</code>, <code>envelope-samples</code>, <code>envelope-y</code>, <code>rnd-number</code>, <code>integer-transpose</code>, <code>matrix-transpose</code>) were replaced by stand-ins that behave as the docstring describes. A check at the end of <code>spread-develop.lisp</code> confirms this in Opusmodus.</p>
+</header>
+<nav class="w-toc" aria-label="Walkthrough contents"><ol><li><a href="#sd-overview"><code>overview</code> <span>IDs, spread, harmonics</span></a></li><li><a href="#sd-spread-develop-om"><code>spread-develop-om</code> <span>variant A, Opusmodus</span></a></li><li><a href="#sd-spread-develop"><code>spread-develop</code> <span>variant B, plain Lisp</span></a></li><li><a href="#sd-chain"><code>usage chain</code> <span>rows to voice IDs</span></a></li><li><a href="#sd-notes"><code>notes</code> <span>things worth knowing</span></a></li></ol></nav>
+<!-- ======================================================= -->
+<section id="sd-overview">
+<div class="sec-head">
+<div class="label">Overview</div>
+<h4 class="serif">IDs, spread and transposition</h4>
+</div>
+<p>Two envelopes run over the same events. The <strong>transposition envelope</strong> sets the lowest ID of each chord. The <strong>spread envelope</strong> sets how far apart neighbouring voices are. Voice <var>k</var> of an event therefore gets:</p>
+<div class="formula">ID = <var>t</var> + round(<var>k</var> · <var>f</var>)
+    <small><var>k</var> = 0 … 8, the voice counted from the bottom · <var>t</var> = transposition · <var>f</var> = spread factor at this event</small></div>
+<div class="flow" role="list">
+<div class="node" role="listitem"><b>Spread envelope</b><span>factor <var>f</var> per event</span></div>
+<div aria-hidden="true" class="arrow">→</div>
+<div class="node" role="listitem"><b>Rows</b><span>0, <var>f</var>, 2<var>f</var> … 8<var>f</var>, rounded</span></div>
+<div aria-hidden="true" class="arrow">→</div>
+<div class="node" role="listitem"><b>+ transposition</b><span><var>t</var> added to every ID of the row</span></div>
+<div aria-hidden="true" class="arrow">→</div>
+<div class="node" role="listitem"><b>Turn and reverse</b><span>rows become voices, top voice first</span></div>
+<div aria-hidden="true" class="arrow">→</div>
+<div class="node out" role="listitem"><b>voice-ids</b><span>9 lists, one ID per event</span></div>
+</div>
+<figure class="w-chart"><div class="chart-box" data-b="262" data-l="44" data-r="656" data-t="30" data-voices="[[2, 5, 8, 12, 17, 26, 30, 32, 25, 18, 11], [2, 4, 8, 11, 15, 24, 27, 28, 22, 16, 10], [2, 4, 7, 10, 13, 21, 24, 24, 19, 14, 9], [2, 4, 6, 9, 12, 18, 20, 20, 16, 12, 8], [2, 3, 6, 8, 10, 16, 17, 16, 13, 10, 7], [2, 3, 5, 7, 8, 14, 14, 12, 10, 8, 6], [2, 3, 4, 6, 7, 11, 10, 8, 7, 6, 5], [2, 2, 4, 5, 5, 8, 7, 4, 4, 4, 4], [2, 2, 3, 4, 3, 6, 4, 0, 1, 2, 3]]" data-w="720" data-ymax="32" id="sd-idchart"><svg aria-label="Voice IDs of nine voices over eleven events" role="img" viewbox="0 0 720 300"><line class="w-grid" x1="44" x2="656" y1="262.0" y2="262.0"></line><text text-anchor="end" x="36" y="266.0">0</text><line class="w-grid" x1="44" x2="656" y1="204.0" y2="204.0"></line><text text-anchor="end" x="36" y="208.0">8</text><line class="w-grid" x1="44" x2="656" y1="146.0" y2="146.0"></line><text text-anchor="end" x="36" y="150.0">16</text><line class="w-grid" x1="44" x2="656" y1="88.0" y2="88.0"></line><text text-anchor="end" x="36" y="92.0">24</text><line class="w-grid" x1="44" x2="656" y1="30.0" y2="30.0"></line><text text-anchor="end" x="36" y="34.0">32</text><line class="axis" x1="44" x2="656" y1="262" y2="262"></line><text text-anchor="middle" x="44.0" y="280">0</text><text text-anchor="middle" x="105.2" y="280">1</text><text text-anchor="middle" x="166.4" y="280">2</text><text text-anchor="middle" x="227.6" y="280">3</text><text text-anchor="middle" x="288.8" y="280">4</text><text text-anchor="middle" x="350.0" y="280">5</text><text text-anchor="middle" x="411.2" y="280">6</text><text text-anchor="middle" x="472.4" y="280">7</text><text text-anchor="middle" x="533.6" y="280">8</text><text text-anchor="middle" x="594.8" y="280">9</text><text text-anchor="middle" x="656.0" y="280">10</text><text text-anchor="end" x="36" y="296">event</text><text text-anchor="end" x="36" y="12">ID</text><polyline class="v" points="44.0,247.5 105.2,233.0 166.4,204.0 227.6,182.2 288.8,153.2 350.0,88.0 411.2,66.2 472.4,59.0 533.6,102.5 594.8,146.0 656.0,189.5"></polyline><polyline class="v" points="44.0,247.5 105.2,233.0 166.4,211.2 227.6,189.5 288.8,167.8 350.0,109.8 411.2,88.0 472.4,88.0 533.6,124.2 594.8,160.5 656.0,196.8"></polyline><polyline class="v" points="44.0,247.5 105.2,233.0 166.4,218.5 227.6,196.8 288.8,175.0 350.0,131.5 411.2,117.0 472.4,117.0 533.6,146.0 594.8,175.0 656.0,204.0"></polyline><polyline class="v" points="44.0,247.5 105.2,240.2 166.4,218.5 227.6,204.0 288.8,189.5 350.0,146.0 411.2,138.8 472.4,146.0 533.6,167.8 594.8,189.5 656.0,211.2"></polyline><polyline class="v" points="44.0,247.5 105.2,240.2 166.4,225.8 227.6,211.2 288.8,204.0 350.0,160.5 411.2,160.5 472.4,175.0 533.6,189.5 594.8,204.0 656.0,218.5"></polyline><polyline class="v" points="44.0,247.5 105.2,240.2 166.4,233.0 227.6,218.5 288.8,211.2 350.0,182.2 411.2,189.5 472.4,204.0 533.6,211.2 594.8,218.5 656.0,225.8"></polyline><polyline class="v" points="44.0,247.5 105.2,247.5 166.4,233.0 227.6,225.8 288.8,225.8 350.0,204.0 411.2,211.2 472.4,233.0 533.6,233.0 594.8,233.0 656.0,233.0"></polyline><polyline class="v top" points="44.0,247.5 105.2,225.8 166.4,204.0 227.6,175.0 288.8,138.8 350.0,73.5 411.2,44.5 472.4,30.0 533.6,80.8 594.8,131.5 656.0,182.2"></polyline><polyline class="v bass" points="44.0,247.5 105.2,247.5 166.4,240.2 227.6,233.0 288.8,240.2 350.0,218.5 411.2,233.0 472.4,262.0 533.6,254.8 594.8,247.5 656.0,240.2"></polyline><text class="lab" x="664" y="186.2">voice 9</text><text class="lab" x="664" y="244.2">voice 1</text><circle class="zero" cx="472.4" cy="262.0" r="5"></circle><text class="lab" x="481.4" y="248.0">ID 0 = g1</text><circle class="zero" cx="472.4" cy="30.0" r="5"></circle><text class="lab" text-anchor="middle" x="472.4" y="20.0">ID 32 = cs7</text><line class="cross" x1="0" x2="0" y1="30" y2="262"></line><g class="dots"></g></svg><div class="w-tip" hidden=""></div></div><div class="legend"><span><i style="background:var(--ink);opacity:.75"></i>voice 9, top</span><span><i style="background:var(--line-soft)"></i>voices 2–8</span><span><i style="background:var(--accent)"></i>voice 1, bottom = transposition</span></div><figcaption>The nine voices of the example: <code>voice-ids</code> as <code>list-plot</code> draws them. The bottom line is the transposition envelope; the fan above it is the spread, closed at event 0 and widest at event 7, where the transposition reaches 0: the lowest voice lands on ID 0 (g1) and the top voice on ID 32 (cs7), the two ends of the pitch material. Hover for the IDs of an event; all values are in the voice-ids table below.</figcaption></figure>
+<h5>From ID to pitch and partial</h5>
+<p>The IDs are positions in the pitch material of the piece: the 33 piano pitches that lie within 6 cents of the chromatic scale among partials 4 to 181 of the harmonic series on G-1 (12.249859 Hz). Without transposition, ID 0 is the lowest of them, g1 (partial 4); ID 2 is g2 (partial 8); ID 32 is the highest, cs7 (partial 181).</p>
+<div class="formula">pitch = <code>(nth ID pitch-mat)</code>  ·  partial = <code>(nth ID multiplicators)</code>
+<small>the Pd sequencer plays partial × 12.249859 Hz: ID 2 → partial 8 → 98.00 Hz</small></div>
+<div aria-label="Pitch material, 33 pitches" class="pm"><div class="w-end"><span class="id">ID 0</span><span class="p">g1</span><span class="d">4</span><span class="d">±0¢</span></div><div><span class="id">ID 1</span><span class="p">d2</span><span class="d">6</span><span class="d">+2¢</span></div><div><span class="id">ID 2</span><span class="p">g2</span><span class="d">8</span><span class="d">±0¢</span></div><div><span class="id">ID 3</span><span class="p">a2</span><span class="d">9</span><span class="d">+4¢</span></div><div><span class="id">ID 4</span><span class="p">d3</span><span class="d">12</span><span class="d">+2¢</span></div><div><span class="id">ID 5</span><span class="p">g3</span><span class="d">16</span><span class="d">±0¢</span></div><div><span class="id">ID 6</span><span class="p">gs3</span><span class="d">17</span><span class="d">+5¢</span></div><div><span class="id">ID 7</span><span class="p">a3</span><span class="d">18</span><span class="d">+4¢</span></div><div><span class="id">ID 8</span><span class="p">bb3</span><span class="d">19</span><span class="d">−2¢</span></div><div><span class="id">ID 9</span><span class="p">d4</span><span class="d">24</span><span class="d">+2¢</span></div><div><span class="id">ID 10</span><span class="p">e4</span><span class="d">27</span><span class="d">+6¢</span></div><div><span class="id">ID 11</span><span class="p">g4</span><span class="d">32</span><span class="d">±0¢</span></div><div><span class="id">ID 12</span><span class="p">gs4</span><span class="d">34</span><span class="d">+5¢</span></div><div><span class="id">ID 13</span><span class="p">a4</span><span class="d">36</span><span class="d">+4¢</span></div><div><span class="id">ID 14</span><span class="p">bb4</span><span class="d">38</span><span class="d">−2¢</span></div><div><span class="id">ID 15</span><span class="p">d5</span><span class="d">48</span><span class="d">+2¢</span></div><div><span class="id">ID 16</span><span class="p">e5</span><span class="d">54</span><span class="d">+6¢</span></div><div><span class="id">ID 17</span><span class="p">f5</span><span class="d">57</span><span class="d">−1¢</span></div><div><span class="id">ID 18</span><span class="p">g5</span><span class="d">64</span><span class="d">±0¢</span></div><div><span class="id">ID 19</span><span class="p">gs5</span><span class="d">68</span><span class="d">+5¢</span></div><div><span class="id">ID 20</span><span class="p">a5</span><span class="d">72</span><span class="d">+4¢</span></div><div><span class="id">ID 21</span><span class="p">bb5</span><span class="d">76</span><span class="d">−2¢</span></div><div><span class="id">ID 22</span><span class="p">d6</span><span class="d">96</span><span class="d">+2¢</span></div><div><span class="id">ID 23</span><span class="p">e6</span><span class="d">108</span><span class="d">+6¢</span></div><div><span class="id">ID 24</span><span class="p">f6</span><span class="d">114</span><span class="d">−1¢</span></div><div><span class="id">ID 25</span><span class="p">fs6</span><span class="d">121</span><span class="d">+3¢</span></div><div><span class="id">ID 26</span><span class="p">g6</span><span class="d">128</span><span class="d">±0¢</span></div><div><span class="id">ID 27</span><span class="p">gs6</span><span class="d">136</span><span class="d">+5¢</span></div><div><span class="id">ID 28</span><span class="p">a6</span><span class="d">144</span><span class="d">+4¢</span></div><div><span class="id">ID 29</span><span class="p">bb6</span><span class="d">152</span><span class="d">−2¢</span></div><div><span class="id">ID 30</span><span class="p">b6</span><span class="d">161</span><span class="d">−3¢</span></div><div><span class="id">ID 31</span><span class="p">c7</span><span class="d">171</span><span class="d">+1¢</span></div><div class="w-end"><span class="id">ID 32</span><span class="p">cs7</span><span class="d">181</span><span class="d">±0¢</span></div></div>
+<p class="tnote">Each tile: ID, piano pitch, partial, deviation from the chromatic scale in cents.</p>
+<p>The selection keeps only partials that fit the piano, so it is sparse at the bottom and dense at the top: IDs 0–2 span an octave (g1 d2 g2), IDs 28–32 only a major third (a6 … cs7). A spread of <var>f</var> therefore means every <var>f</var>-th pitch of the material, as the usage comment says — not a fixed interval and not a fixed number of partials.</p>
+<dl class="gloss">
+<dt>len</dt><dd>number of voices (9 in the score)</dd>
+<dt>env</dt><dd>spread envelope <code>'(x1 y1 x2 y2 …)</code>, y = spread factor</dd>
+<dt>n</dt><dd>number of rows = events</dd>
+<dt>f</dt><dd>spread factor of one row, sampled from the envelope</dd>
+<dt>v, r, d</dt><dd>variance, random number (−1 … 1), jitter factor 1 + v · r</dd>
+<dt>t</dt><dd>transposition of one event, from the transposition envelope</dd>
+<dt>ID</dt><dd>position in the pitch material, 0 … 32: ID 0 = g1 (partial 4), ID 2 = g2 (partial 8)</dd>
+<dt>multiplicator</dt><dd>the partial number belonging to an ID, for the Pd sequencer (fundamental 12.249859 Hz)</dd>
+</dl>
+</section>
+<!-- ======================================================= -->
+<section id="sd-spread-develop-om">
+<div class="sec-head">
+<div class="label">Variant A · original, with Opusmodus functions</div>
+<h4>spread-develop-om</h4>
+<div class="sig">(spread-develop-om len env &amp;key variance steps round seed) → rows</div>
+</div>
+<details class="src" open="">
+<summary><span>Source · spread-develop.lisp, lines 19–51</span></summary>
+<pre><span class="ln">19</span><span class="c">;;; --------------------------------------------------------</span>
+<span class="ln">20</span><span class="c">;;; Variant A -- with Opusmodus functions</span>
+<span class="ln">21</span><span class="c">;;; --------------------------------------------------------</span>
+<span class="ln">22</span>
+<span class="ln">23</span>(<span class="k">defun</span> spread-develop-om (len env &amp;key (variance 0.0)
+<span class="ln">24</span>                                       steps round seed)
+<span class="ln">25</span>  <span class="s">"Development in which LEN IDs are spread: row by row, the</span>
+<span class="ln">26</span><span class="s">IDs 0 ... LEN-1 are multiplied by a spread factor that</span>
+<span class="ln">27</span><span class="s">follows an xy envelope.</span>
+<span class="ln">28</span><span class="s">ENV '(x1 y1 x2 y2 ...): x = step index, y = spread factor.</span>
+<span class="ln">29</span><span class="s">By default one row per integer x step; STEPS overrides that</span>
+<span class="ln">30</span><span class="s">count, and the x values then act as mere proportions.</span>
+<span class="ln">31</span><span class="s">VARIANCE: a number, or its own xy envelope -- it is</span>
+<span class="ln">32</span><span class="s">resampled to the same count, so its x range does not matter.</span>
+<span class="ln">33</span><span class="s">Ex.:</span>
+<span class="ln">34</span><span class="s"> (spread-develop-om 5 '(0 0 5 2 12 3 15 1 20 0) :round t)</span>
+<span class="ln">35</span><span class="s"> (spread-develop-om 5 '(0 0 1 2 2.4 3 3 1 4 0) :steps 40)"</span>
+<span class="ln">36</span>  (<span class="k">let*</span> ((base  (gen-integer 0 (1- len)))
+<span class="ln">37</span>         (n     (<span class="k">or</span> steps (1+ (- (car (last env 2))
+<span class="ln">38</span>                                 (first env)))))
+<span class="ln">39</span>         (curve (envelope-y (envelope-samples env n)))
+<span class="ln">40</span>         (vars  (<span class="k">if</span> (listp variance)
+<span class="ln">41</span>                    (envelope-y
+<span class="ln">42</span>                     (envelope-samples variance n))
+<span class="ln">43</span>                    (make-list n
+<span class="ln">44</span>                               <span class="kw">:initial-element</span> variance)))
+<span class="ln">45</span>         (noise (rnd-number n -1.0 1.0 <span class="kw">:seed</span> seed)))
+<span class="ln">46</span>    (<span class="k">loop</span> <span class="k">for</span> f <span class="k">in</span> curve
+<span class="ln">47</span>          <span class="k">for</span> v <span class="k">in</span> vars
+<span class="ln">48</span>          <span class="k">for</span> r <span class="k">in</span> noise
+<span class="ln">49</span>          <span class="k">for</span> d = (+ 1.0 (* v r))
+<span class="ln">50</span>          <span class="k">for</span> row = (mapcar (<span class="k">lambda</span> (y) (* y f d)) base)
+<span class="ln">51</span>          <span class="k">collect</span> (<span class="k">if</span> round (mapcar <span class="f">#'round</span> row) row))))</pre>
+</details>
+<p class="gist">Builds one row per event: the voice numbers 0 … len−1, multiplied by the spread factor the envelope has at that event, optionally jittered and rounded.</p>
+<h6 class="example">Worked example</h6>
+<pre>(spread-develop-om 9 '(0 0 30 1 70 4 100 1)
+                   :steps 11 :round t)</pre>
+<ol class="steps" style="margin-top:26px">
+<li>
+<h5>The voice numbers</h5>
+<p><code>gen-integer</code> counts from 0 to len − 1: <strong>(0 1 2 3 4 5 6 7 8)</strong>. Each number is a voice’s distance from the bottom voice, measured in spread units. They are the same for every row; only the factor changes.</p>
+<figure class="code"><figcaption>BASE</figcaption><pre>(base (gen-integer 0 (1- len)))</pre></figure>
+</li>
+<li>
+<h5>How many rows</h5>
+<p>With <code>:steps</code>, that number: 11. Without it, last x − first x + 1, one row per whole x step. <code>(car (last env 2))</code> takes the last two elements of the envelope and returns the first of them, the last x. For this envelope that would be 101 rows.</p>
+<p>With <code>:steps</code> the x values only act as proportions: the same shape, compressed onto 11 events.</p>
+<figure class="code"><figcaption>N</figcaption><pre>(n (or steps (1+ (- (car (last env 2))
+                    (first env)))))</pre></figure>
+</li>
+<li>
+<h5>Sample the spread envelope</h5>
+<p><code>envelope-samples</code> places <var>n</var> points evenly from the first to the last x; <code>envelope-y</code> keeps only their y values. With 11 rows the points fall on x = 0, 10, 20 … 100. Between two envelope points the value lies on a straight line: at x = 50, halfway from (30, 1) to (70, 4), <var>f</var> = 1 + 3 · 20/40 = 2.5.</p>
+<figure class="code"><figcaption>CURVE</figcaption><pre>(curve (envelope-y (envelope-samples env n)))</pre></figure>
+<div class="tbl"><table><tbody><tr><td class="l"><span class="label">x</span></td><td>0</td><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td><td>60</td><td>70</td><td>80</td><td>90</td><td>100</td></tr><tr><td class="l"><span class="label"><span class="nc">f</span></span></td><td>0</td><td>1/3</td><td>2/3</td><td>1</td><td>1.75</td><td>2.5</td><td>3.25</td><td>4</td><td>3</td><td>2</td><td>1</td></tr></tbody></table></div>
+</li>
+<li>
+<h5>Variance for every row</h5>
+<p>A single number is repeated <var>n</var> times. An envelope is resampled to <var>n</var> values just like the spread, so its own x range does not matter: <code>'(0 0 1 0.5)</code> and <code>'(0 0 100 0.5)</code> give the same variance curve.</p>
+<figure class="code"><figcaption>VARS</figcaption><pre>(vars (if (listp variance)
+          (envelope-y
+           (envelope-samples variance n))
+          (make-list n
+                     :initial-element variance)))</pre></figure>
+</li>
+<li>
+<h5>One random number per row</h5>
+<p><code>rnd-number</code> gives <var>n</var> numbers between −1.0 and 1.0. With <code>:seed</code> they are the same on every run.</p>
+<figure class="code"><figcaption>NOISE</figcaption><pre>(noise (rnd-number n -1.0 1.0 :seed seed))</pre></figure>
+</li>
+<li>
+<h5>The jitter factor</h5>
+<div class="formula"><var>d</var> = 1 + <var>v</var> · <var>r</var>
+<small>with v = 0.25, d lies between 0.75 and 1.25 · with variance 0 (the default) d is always 1</small></div>
+<p><var>d</var> multiplies the spread of the whole row. The chord breathes wider or narrower, but all its voices move together, so they never cross.</p>
+<div class="tbl"><table><thead><tr><th>event</th><th><span class="nc">f</span></th><th><span class="nc">r</span></th><th><span class="nc">d</span></th><th><span class="nc">f · d</span></th><th class="l">row, rounded</th></tr></thead><tbody><tr><td>3</td><td>1</td><td>-0.735</td><td>0.816</td><td>0.816</td><td class="ids">0 1 2 2 3 4 5 6 7</td></tr><tr><td>4</td><td>1.75</td><td>+0.596</td><td>1.149</td><td>2.011</td><td class="ids">0 2 4 6 8 10 12 14 16</td></tr><tr><td>5</td><td>2.5</td><td>-0.739</td><td>0.815</td><td>2.038</td><td class="ids">0 2 4 6 8 10 12 14 16</td></tr><tr><td>6</td><td>3.25</td><td>-0.966</td><td>0.759</td><td>2.465</td><td class="ids">0 2 5 7 10 12 15 17 20</td></tr><tr><td>7</td><td>4</td><td>+0.350</td><td>1.087</td><td>4.350</td><td class="ids">0 4 9 13 17 22 26 30 35</td></tr></tbody></table></div><p class="tnote">Variance 0.25, seed 7. The random numbers here come from the plain version; <code>rnd-number</code> gives different ones for the same seed. Rows 4 and 5 end up identical although their spread factors differ.</p>
+</li>
+<li>
+<h5>Build the row</h5>
+<p>Each voice number is multiplied by <var>f</var> and <var>d</var>: row = (0, <var>f</var>·<var>d</var>, 2·<var>f</var>·<var>d</var> … 8·<var>f</var>·<var>d</var>). The bottom voice is always 0; it will carry the transposition later.</p>
+<figure class="code"><figcaption>LOOP</figcaption><pre>(loop for f in curve
+      for v in vars
+      for r in noise
+      for d = (+ 1.0 (* v r))
+      for row = (mapcar (lambda (y) (* y f d)) base)
+      collect (if round (mapcar #'round row) row))</pre></figure>
+</li>
+<li>
+<h5>Round to IDs</h5>
+<p>With <code>:round t</code> every value becomes the nearest whole number. Common Lisp’s <code>round</code> sends exact halves to the <em>even</em> neighbour: 2.5 → 2, 7.5 → 8 (see <a href="#sd-notes">notes</a>).</p>
+</li>
+</ol>
+<h6 class="example">The whole trace, variance 0</h6>
+<div class="tbl"><table><thead><tr><th>event</th><th>x</th><th><span class="nc">f</span></th><th class="l">IDs, voice 1 → 9</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td class="ids"><i>0</i> <i>0</i> <i>0</i> <i>0</i> <i>0</i> <i>0</i> <i>0</i> <i>0</i> <i>0</i></td></tr><tr><td>1</td><td>10</td><td>1/3</td><td class="ids"><i>0</i> <i>0</i> <i>1</i> <i>1</i> <i>1</i> <i>2</i> <i>2</i> <i>2</i> 3</td></tr><tr><td>2</td><td>20</td><td>2/3</td><td class="ids">0 <i>1</i> <i>1</i> 2 <i>3</i> <i>3</i> 4 <i>5</i> <i>5</i></td></tr><tr><td>3</td><td>30</td><td>1</td><td class="ids">0 1 2 3 4 5 6 7 8</td></tr><tr><td>4</td><td>40</td><td>1.75</td><td class="ids">0 2 <b>4</b> 5 7 9 <b>10</b> 12 14</td></tr><tr><td>5</td><td>50</td><td>2.5</td><td class="ids">0 <b>2</b> 5 <b>8</b> 10 <b>12</b> 15 <b>18</b> 20</td></tr><tr><td>6</td><td>60</td><td>3.25</td><td class="ids">0 3 <b>6</b> 10 13 16 <b>20</b> 23 26</td></tr><tr><td>7</td><td>70</td><td>4</td><td class="ids">0 4 8 12 16 20 24 28 32</td></tr><tr><td>8</td><td>80</td><td>3</td><td class="ids">0 3 6 9 12 15 18 21 24</td></tr><tr><td>9</td><td>90</td><td>2</td><td class="ids">0 2 4 6 8 10 12 14 16</td></tr><tr><td>10</td><td>100</td><td>1</td><td class="ids">0 1 2 3 4 5 6 7 8</td></tr></tbody></table></div>
+<p class="tnote"><span class="key lift"></span>repeated ID (voices doubling each other)   <span class="key moved"></span>exact half, rounded to even. Rows 1 and 2 (<var>f</var> below 1) contain doublings; from row 3 on (<var>f</var> = 1) all nine IDs are distinct.</p>
+</section>
+<!-- ======================================================= -->
+<section id="sd-spread-develop">
+<div class="sec-head">
+<div class="label">Variant B · plain Common Lisp · new</div>
+<h4>spread-develop</h4>
+<div class="sig">(spread-develop len env &amp;key variance steps round seed) → rows</div>
+</div>
+<details class="src" open="">
+<summary><span>Source · spread-develop.lisp, lines 53–145</span></summary>
+<pre><span class="ln">53</span><span class="c">;;; --------------------------------------------------------</span>
+<span class="ln">54</span><span class="c">;;; Variant B -- plain Common Lisp</span>
+<span class="ln">55</span><span class="c">;;;</span>
+<span class="ln">56</span><span class="c">;;; Same interface and computation. Two parts had to be</span>
+<span class="ln">57</span><span class="c">;;; rebuilt:</span>
+<span class="ln">58</span><span class="c">;;; - envelope resampling: N evenly spaced points from the</span>
+<span class="ln">59</span><span class="c">;;;   first to the last x, both ends included, linearly</span>
+<span class="ln">60</span><span class="c">;;;   interpolated (the behaviour the docstring of the</span>
+<span class="ln">61</span><span class="c">;;;   Opusmodus version relies on);</span>
+<span class="ln">62</span><span class="c">;;; - noise: a seeded 32-bit hash of SEED and the row</span>
+<span class="ln">63</span><span class="c">;;;   number, so a given SEED repeats in every Lisp. It is</span>
+<span class="ln">64</span><span class="c">;;;   NOT the sequence RND-NUMBER gives for the same SEED.</span>
+<span class="ln">65</span><span class="c">;;; With VARIANCE 0 both variants should return the same</span>
+<span class="ln">66</span><span class="c">;;; rows -- see the check at the end of the file.</span>
+<span class="ln">67</span><span class="c">;;; --------------------------------------------------------</span>
+<span class="ln">68</span>
+<span class="ln">69</span>(<span class="k">defun</span> env-y-at (env x)
+<span class="ln">70</span>  <span class="s">"Y value of the xy envelope ENV '(x1 y1 x2 y2 ...) at X,</span>
+<span class="ln">71</span><span class="s">linearly interpolated. Beyond either end the end value</span>
+<span class="ln">72</span><span class="s">holds. Two points with the same x make a vertical jump."</span>
+<span class="ln">73</span>  (<span class="k">if</span> (&lt;= x (first env))
+<span class="ln">74</span>      (second env)
+<span class="ln">75</span>      (<span class="k">loop</span> <span class="k">for</span> (xa ya xb yb) <span class="k">on</span> env <span class="k">by</span> <span class="f">#'cddr</span>
+<span class="ln">76</span>            <span class="k">while</span> xb
+<span class="ln">77</span>            <span class="k">when</span> (&lt;= x xb)
+<span class="ln">78</span>              <span class="k">do</span> (<span class="k">return</span>
+<span class="ln">79</span>                   (<span class="k">if</span> (= xa xb)
+<span class="ln">80</span>                       yb
+<span class="ln">81</span>                       (+ ya (/ (* (- yb ya) (- x xa))
+<span class="ln">82</span>                                (- xb xa)))))
+<span class="ln">83</span>            <span class="k">finally</span> (<span class="k">return</span> (car (last env))))))
+<span class="ln">84</span>
+<span class="ln">85</span>(<span class="k">defun</span> env-samples-y (env n)
+<span class="ln">86</span>  <span class="s">"N evenly spaced y values of the xy envelope ENV, from</span>
+<span class="ln">87</span><span class="s">its first to its last x, both ends included."</span>
+<span class="ln">88</span>  (<span class="k">let</span> ((x0 (first env))
+<span class="ln">89</span>        (x1 (car (last env 2))))
+<span class="ln">90</span>    (<span class="k">loop</span> <span class="k">for</span> i <span class="k">below</span> n
+<span class="ln">91</span>          <span class="k">collect</span> (env-y-at
+<span class="ln">92</span>                   env
+<span class="ln">93</span>                   (<span class="k">if</span> (= n 1)
+<span class="ln">94</span>                       x0
+<span class="ln">95</span>                       (+ x0 (/ (* i (- x1 x0))
+<span class="ln">96</span>                                (1- n))))))))
+<span class="ln">97</span>
+<span class="ln">98</span>(<span class="k">defun</span> noise-at (seed i)
+<span class="ln">99</span>  <span class="s">"Number from -1.0 to 1.0 for row I, fully determined by</span>
+<span class="ln">100</span><span class="s">the integer SEED. A 32-bit integer hash (murmur3</span>
+<span class="ln">101</span><span class="s">finalizer): neighbouring rows and seeds give unrelated</span>
+<span class="ln">102</span><span class="s">values."</span>
+<span class="ln">103</span>  (<span class="k">flet</span> ((u32 (x) (logand x #xFFFFFFFF)))
+<span class="ln">104</span>    (<span class="k">let</span> ((h (u32 (+ (* seed #x9E3779B9) i))))
+<span class="ln">105</span>      (<span class="k">setf</span> h (u32 (* (logxor h (ash h -16))
+<span class="ln">106</span>                      #x85EBCA6B))
+<span class="ln">107</span>            h (u32 (* (logxor h (ash h -13))
+<span class="ln">108</span>                      #xC2B2AE35))
+<span class="ln">109</span>            h (logxor h (ash h -16)))
+<span class="ln">110</span>      (- (* 2.0 (/ h #xFFFFFFFF)) 1.0))))
+<span class="ln">111</span>
+<span class="ln">112</span>(<span class="k">defun</span> spread-develop (len env &amp;key (variance 0.0)
+<span class="ln">113</span>                                    steps round seed)
+<span class="ln">114</span>  <span class="s">"Plain Common Lisp version of SPREAD-DEVELOP-OM.</span>
+<span class="ln">115</span><span class="s">Development in which LEN IDs are spread: row by row, the</span>
+<span class="ln">116</span><span class="s">IDs 0 ... LEN-1 are multiplied by a spread factor that</span>
+<span class="ln">117</span><span class="s">follows an xy envelope.</span>
+<span class="ln">118</span><span class="s">ENV '(x1 y1 x2 y2 ...): x = step index, y = spread factor.</span>
+<span class="ln">119</span><span class="s">By default one row per integer x step; STEPS overrides that</span>
+<span class="ln">120</span><span class="s">count, and the x values then act as mere proportions.</span>
+<span class="ln">121</span><span class="s">VARIANCE: a number, or its own xy envelope -- resampled to</span>
+<span class="ln">122</span><span class="s">the same count, so its x range does not matter.</span>
+<span class="ln">123</span><span class="s">SEED: an integer for repeatable noise (a different</span>
+<span class="ln">124</span><span class="s">sequence from Opusmodus RND-NUMBER).</span>
+<span class="ln">125</span><span class="s">Ex.:</span>
+<span class="ln">126</span><span class="s"> (spread-develop 5 '(0 0 5 2 12 3 15 1 20 0) :round t)</span>
+<span class="ln">127</span><span class="s"> (spread-develop 5 '(0 0 1 2 2.4 3 3 1 4 0) :steps 40)"</span>
+<span class="ln">128</span>  (<span class="k">let*</span> ((n     (<span class="k">or</span> steps
+<span class="ln">129</span>                    (1+ (floor (- (car (last env 2))
+<span class="ln">130</span>                                  (first env))))))
+<span class="ln">131</span>         (curve (env-samples-y env n))
+<span class="ln">132</span>         (vars  (<span class="k">if</span> (consp variance)
+<span class="ln">133</span>                    (env-samples-y variance n)
+<span class="ln">134</span>                    (make-list n
+<span class="ln">135</span>                               <span class="kw">:initial-element</span> variance))))
+<span class="ln">136</span>    (<span class="k">loop</span> <span class="k">for</span> i <span class="k">below</span> n
+<span class="ln">137</span>          <span class="k">for</span> f <span class="k">in</span> curve
+<span class="ln">138</span>          <span class="k">for</span> v <span class="k">in</span> vars
+<span class="ln">139</span>          <span class="k">for</span> r = (<span class="k">if</span> seed
+<span class="ln">140</span>                      (noise-at seed i)
+<span class="ln">141</span>                      (- (random 2.0) 1.0))
+<span class="ln">142</span>          <span class="k">for</span> d = (+ 1.0 (* v r))
+<span class="ln">143</span>          <span class="k">collect</span> (<span class="k">loop</span> <span class="k">for</span> y <span class="k">below</span> len
+<span class="ln">144</span>                        <span class="k">for</span> x = (* y f d)
+<span class="ln">145</span>                        <span class="k">collect</span> (<span class="k">if</span> round (round x) x)))))</pre>
+</details>
+<p class="gist">The same computation without Opusmodus. Three small helpers replace the library functions; the interface is unchanged, so it drops into the chain in place of spread-develop-om.</p>
+<div class="tbl">
+<table>
+<thead><tr><th class="l">Opusmodus</th><th class="l">plain Common Lisp</th></tr></thead>
+<tbody>
+<tr><td class="l">(gen-integer 0 (1- len))</td><td class="l">(loop for y below len …)</td></tr>
+<tr><td class="l">(envelope-y (envelope-samples env n))</td><td class="l">(env-samples-y env n), using env-y-at</td></tr>
+<tr><td class="l">(rnd-number n -1.0 1.0 :seed seed)</td><td class="l">(noise-at seed i), or random without a seed</td></tr>
+<tr><td class="l">(integer-transpose t row)</td><td class="l">(mapcar (lambda (id) (+ id t)) row)</td></tr>
+<tr><td class="l">(matrix-transpose rows)</td><td class="l">(apply #'mapcar #'list rows)</td></tr>
+</tbody>
+</table>
+</div>
+<ol class="steps" style="margin-top:26px">
+<li>
+<h5>env-y-at: one value of an envelope</h5>
+<p><code>(loop for (xa ya xb yb) on env by #'cddr …)</code> walks along the envelope two numbers at a time and looks at one pair of neighbouring points per round. The first segment whose right end <var>xb</var> reaches <var>x</var> is the one that counts, and the value is read off the straight line between its points.</p>
+<div class="formula"><var>y</var> = <var>ya</var> + (<var>yb</var> − <var>ya</var>) · (<var>x</var> − <var>xa</var>) ÷ (<var>xb</var> − <var>xa</var>)
+        <small>x = 50 between (30, 1) and (70, 4): 1 + 3 · 20 ÷ 40 = 5/2</small></div>
+<p>Before the first x the first y holds, after the last x the last y. Two points with the same x (a vertical jump) return the right-hand y.</p>
+<figure class="code"><figcaption>ENV-Y-AT</figcaption><pre>(if (&lt;= x (first env))
+    (second env)
+    (loop for (xa ya xb yb) on env by #'cddr
+          while xb
+          when (&lt;= x xb)
+            do (return
+                 (if (= xa xb)
+                     yb
+                     (+ ya (/ (* (- yb ya) (- x xa))
+                              (- xb xa)))))
+          finally (return (car (last env)))))</pre></figure>
+</li>
+<li>
+<h5>env-samples-y: n evenly spaced values</h5>
+<div class="formula"><var>x<sub>i</sub></var> = <var>x</var><sub>first</sub> + <var>i</var> · (<var>x</var><sub>last</sub> − <var>x</var><sub>first</sub>) ÷ (<var>n</var> − 1)
+        <small>i = 0 … n − 1: the first sample sits on the first x, the last on the last x</small></div>
+<p>With <var>n</var> = 1 there is no spacing to compute; the single sample sits on the first x. With whole-number envelopes everything stays exact: <var>f</var> = 1/3, not 0.33333334.</p>
+<figure class="code"><figcaption>ENV-SAMPLES-Y</figcaption><pre>(loop for i below n
+      collect (env-y-at
+               env
+               (if (= n 1)
+                   x0
+                   (+ x0 (/ (* i (- x1 x0))
+                            (1- n))))))</pre></figure>
+</li>
+<li>
+<h5>The row count</h5>
+<p>As in the original, except that the x range is rounded down with <code>floor</code>. With <code>'(0 0 2.5 1)</code> the Opusmodus version computes 3.5 rows and stops with an error in <code>make-list</code>; the plain version makes 3 rows, at x = 0, 1.25 and 2.5.</p>
+<figure class="code"><figcaption>N</figcaption><pre>(n (or steps
+       (1+ (floor (- (car (last env 2))
+                     (first env))))))</pre></figure>
+</li>
+<li>
+<h5>noise-at: repeatable random numbers</h5>
+<p>Common Lisp has no portable way to seed <code>random</code> with a number, so the seeded case uses a small hash instead of a random generator:</p>
+<p>The seed is multiplied by <code>#x9E3779B9</code> (2³² divided by the golden ratio) and the row number is added. Three rounds of shifting and multiplying then scramble all 32 bits — the “finalizer” of the MurmurHash3 algorithm. The result is scaled to −1.0 … 1.0.</p>
+<p>The same seed and row always give the same number, in any Lisp. Each row is computed on its own, so row 7 does not depend on how many rows come before it. Without a seed, Common Lisp’s own <code>random</code> is used.</p>
+<figure class="code"><figcaption>NOISE-AT</figcaption><pre>(flet ((u32 (x) (logand x #xFFFFFFFF)))
+  (let ((h (u32 (+ (* seed #x9E3779B9) i))))
+    (setf h (u32 (* (logxor h (ash h -16))
+                    #x85EBCA6B))
+          h (u32 (* (logxor h (ash h -13))
+                    #xC2B2AE35))
+          h (logxor h (ash h -16)))
+    (- (* 2.0 (/ h #xFFFFFFFF)) 1.0)))</pre></figure>
+<p class="tnote">Tested: 100 000 values spread evenly over −1 … 1 (mean 0.0009), with no correlation between neighbouring rows or neighbouring seeds.</p>
+</li>
+<li>
+<h5>Build the rows</h5>
+<p>Two nested loops take the place of <code>mapcar</code> over <code>base</code>. The outer loop runs over the events and carries <var>f</var>, <var>v</var> and the random number side by side; the inner loop multiplies the voice numbers 0 … len − 1 by <var>f</var> · <var>d</var> and rounds if asked.</p>
+<figure class="code"><figcaption>LOOP</figcaption><pre>(loop for i below n
+      for f in curve
+      for v in vars
+      for r = (if seed
+                  (noise-at seed i)
+                  (- (random 2.0) 1.0))
+      for d = (+ 1.0 (* v r))
+      collect (loop for y below len
+                    for x = (* y f d)
+                    collect (if round (round x) x)))</pre></figure>
+</li>
+</ol>
+<h6 class="example">Compared with the original</h6>
+<p>With variance 0, <code>spread-develop</code> returned exactly the same rows as <code>spread-develop-om</code> (with stand-ins) for 11 and 23 steps and for both docstring examples. Unrounded values differed by at most 0.000004, from exact fractions versus floats. With a seed, the two variants give different random numbers.</p>
+</section>
+<!-- ======================================================= -->
+<section id="sd-chain">
+<div class="sec-head">
+<div class="label">In the score</div>
+<h4 class="serif">From rows to voice IDs</h4>
+</div>
+<details class="src" open="">
+<summary><span>Source · spread-develop.lisp, lines 152–189</span></summary>
+<pre><span class="ln">152</span><span class="c">;; EVENTS is set earlier in the score, e.g.</span>
+<span class="ln">153</span>(<span class="k">setf</span> events 11)
+<span class="ln">154</span>
+<span class="ln">155</span><span class="c">;; Transposition envelope as offset</span>
+<span class="ln">156</span><span class="c">;; for the chord progression</span>
+<span class="ln">157</span>(<span class="k">setf</span> transp-env '(0 2 10 2 20 3 30 4 40 3 50 6
+<span class="ln">158</span>                   60 4 70 0 80 1 90 2 100 3))
+<span class="ln">159</span>
+<span class="ln">160</span>(list-plot
+<span class="ln">161</span> <span class="c">;; List of integer transpositions according to the</span>
+<span class="ln">162</span> <span class="c">;; number of events</span>
+<span class="ln">163</span> (<span class="k">setf</span> transp
+<span class="ln">164</span>       (mapcar <span class="f">#'round</span>
+<span class="ln">165</span>               (envelope-y
+<span class="ln">166</span>                (envelope-samples transp-env events))))
+<span class="ln">167</span> <span class="kw">:join-points</span> t)
+<span class="ln">168</span>
+<span class="ln">169</span><span class="c">;; Development of selections from the pitch material</span>
+<span class="ln">170</span><span class="c">;; (0 0 0 0 0 0 0 0 0) = unison</span>
+<span class="ln">171</span><span class="c">;; (0 1 2 3 4 5 6 7 8) = successive pitches in scale</span>
+<span class="ln">172</span><span class="c">;; (0 2 4 6 8 10 12 14 16) = every second pitch in scale</span>
+<span class="ln">173</span>(<span class="k">setf</span> spread
+<span class="ln">174</span>      (spread-develop-om
+<span class="ln">175</span>       9 '(0 0 30 1 70 4 100 1) <span class="kw">:steps</span> events <span class="kw">:round</span> t))
+<span class="ln">176</span>
+<span class="ln">177</span><span class="c">;; Add transposition to it</span>
+<span class="ln">178</span>(<span class="k">setf</span> indexes
+<span class="ln">179</span>      (<span class="k">loop</span> <span class="k">for</span> i <span class="k">in</span> transp
+<span class="ln">180</span>            <span class="k">for</span> j <span class="k">in</span> spread
+<span class="ln">181</span>            <span class="k">collect</span> (integer-transpose i j)))
+<span class="ln">182</span>
+<span class="ln">183</span><span class="c">;; Convert to voices from high to low</span>
+<span class="ln">184</span>(list-plot
+<span class="ln">185</span> (<span class="k">setf</span> voice-ids
+<span class="ln">186</span>       (reverse
+<span class="ln">187</span>        (matrix-transpose
+<span class="ln">188</span>         indexes)))
+<span class="ln">189</span> <span class="kw">:join-points</span> t)</pre>
+</details>
+<p class="gist">The usage code combines the two envelopes and reshapes the result into one ID line per voice. Traced with <code>events</code> = 11.</p>
+<ol class="steps">
+<li>
+<h5>Transposition per event</h5>
+<p>The transposition envelope is sampled at 11 events and rounded. At x = 0, 10 … 100 it hits its own points exactly: <strong>(2 2 3 4 3 6 4 0 1 2 3)</strong>.</p>
+<figure class="code"><figcaption>TRANSP</figcaption><pre>(mapcar #'round
+        (envelope-y
+         (envelope-samples transp-env events)))</pre></figure>
+</li>
+<li>
+<h5>Spread rows</h5>
+<p><code>(spread-develop-om 9 '(0 0 30 1 70 4 100 1) :steps events :round t)</code> — the 11 rows traced above.</p>
+</li>
+<li>
+<h5>Add the transposition</h5>
+<p><code>integer-transpose</code> adds <var>t</var> to every ID of its row. Row 5, (0 2 5 8 10 12 15 18 20), with <var>t</var> = 6 becomes (6 8 11 14 16 18 21 24 26).</p>
+<figure class="code"><figcaption>INDEXES</figcaption><pre>(loop for i in transp
+      for j in spread
+      collect (integer-transpose i j))</pre></figure>
+<div class="tbl"><table><thead><tr><th>event</th><th><span class="nc">t</span></th><th><span class="nc">f</span></th><th class="l">IDs, voice 1 → 9</th></tr></thead><tbody><tr><td>0</td><td>2</td><td>0</td><td class="ids">2 2 2 2 2 2 2 2 2</td></tr><tr><td>1</td><td>2</td><td>1/3</td><td class="ids">2 2 3 3 3 4 4 4 5</td></tr><tr><td>2</td><td>3</td><td>2/3</td><td class="ids">3 4 4 5 6 6 7 8 8</td></tr><tr><td>3</td><td>4</td><td>1</td><td class="ids">4 5 6 7 8 9 10 11 12</td></tr><tr><td>4</td><td>3</td><td>1.75</td><td class="ids">3 5 7 8 10 12 13 15 17</td></tr><tr><td>5</td><td>6</td><td>2.5</td><td class="ids">6 8 11 14 16 18 21 24 26</td></tr><tr><td>6</td><td>4</td><td>3.25</td><td class="ids">4 7 10 14 17 20 24 27 30</td></tr><tr><td>7</td><td>0</td><td>4</td><td class="ids"><i>0</i> 4 8 12 16 20 24 28 32</td></tr><tr><td>8</td><td>1</td><td>3</td><td class="ids">1 4 7 10 13 16 19 22 25</td></tr><tr><td>9</td><td>2</td><td>2</td><td class="ids">2 4 6 8 10 12 14 16 18</td></tr><tr><td>10</td><td>3</td><td>1</td><td class="ids">3 4 5 6 7 8 9 10 11</td></tr></tbody></table></div>
+<p class="tnote"><span class="key lift"></span>ID 0 at event 7: with transposition 0, the lowest voice reaches g1, the lowest note of the pitch material (see <a href="#sd-notes">notes</a>).</p>
+</li>
+<li>
+<h5>From events to voices</h5>
+<p><code>indexes</code> holds 11 rows of 9 IDs, one chord per event. <code>matrix-transpose</code> turns rows into columns: 9 lists of 11 IDs, one line per voice through time. In plain Common Lisp: <code>(apply #'mapcar #'list indexes)</code>.</p>
+</li>
+<li>
+<h5>Highest voice first</h5>
+<p>After turning, the first list is the bottom voice, so <code>reverse</code> puts the top voice first. Because one factor applies to all voices of a row, the voices never cross and the order stays high to low throughout. The bottom voice is the transposition envelope itself.</p>
+<figure class="code"><figcaption>VOICE-IDS</figcaption><pre>(reverse (matrix-transpose indexes))</pre></figure>
+<div class="tbl"><table><thead><tr><th>voice \ event</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody><tr><td>9 top</td><td>2</td><td>5</td><td>8</td><td>12</td><td>17</td><td>26</td><td>30</td><td>32</td><td>25</td><td>18</td><td>11</td></tr><tr><td>8</td><td>2</td><td>4</td><td>8</td><td>11</td><td>15</td><td>24</td><td>27</td><td>28</td><td>22</td><td>16</td><td>10</td></tr><tr><td>7</td><td>2</td><td>4</td><td>7</td><td>10</td><td>13</td><td>21</td><td>24</td><td>24</td><td>19</td><td>14</td><td>9</td></tr><tr><td>6</td><td>2</td><td>4</td><td>6</td><td>9</td><td>12</td><td>18</td><td>20</td><td>20</td><td>16</td><td>12</td><td>8</td></tr><tr><td>5</td><td>2</td><td>3</td><td>6</td><td>8</td><td>10</td><td>16</td><td>17</td><td>16</td><td>13</td><td>10</td><td>7</td></tr><tr><td>4</td><td>2</td><td>3</td><td>5</td><td>7</td><td>8</td><td>14</td><td>14</td><td>12</td><td>10</td><td>8</td><td>6</td></tr><tr><td>3</td><td>2</td><td>3</td><td>4</td><td>6</td><td>7</td><td>11</td><td>10</td><td>8</td><td>7</td><td>6</td><td>5</td></tr><tr><td>2</td><td>2</td><td>2</td><td>4</td><td>5</td><td>5</td><td>8</td><td>7</td><td>4</td><td>4</td><td>4</td><td>4</td></tr><tr><td>1 = t</td><td>2</td><td>2</td><td>3</td><td>4</td><td>3</td><td>6</td><td>4</td><td><i>0</i></td><td>1</td><td>2</td><td>3</td></tr></tbody></table></div>
+</li>
+<li>
+<h5>Pitches for the score, partials for Pd</h5>
+<p>Each ID is looked up twice. <code>(nth j pitch-mat)</code> gives the piano pitch for the score; <code>(nth j multiplicators)</code> gives its partial number, which the Pd sequencer multiplies by 12.249859 Hz. At event 7, the top voice’s ID 32 becomes cs7 in the score and partial 181, 2217.22 Hz, in Pd.</p>
+<figure class="code"><figcaption>FROM NAMES.OPMO, REFORMATTED</figcaption><pre>(setf multiplicators
+      (first (matrix-transpose harm-midis)))
+
+(setf harm-ids
+      (loop for i in voice-ids
+            collect (loop for j in i
+                          collect (nth j multiplicators))))
+
+(setf pitches
+      (loop for i in voice-ids
+            collect
+              (gen-divide
+               parts-list
+               (loop for j in i
+                     collect (nth j pitch-mat)))))</pre></figure>
+</li>
+</ol>
+<h6 class="example">Read as pitches and partials</h6>
+<div class="tbl"><table><thead><tr><th>event</th><th class="l">IDs, voice 1 → 9</th><th class="l">pitches</th><th class="l">partials</th></tr></thead><tbody><tr><td>0</td><td class="ids">2 2 2 2 2 2 2 2 2</td><td class="ids">g2 g2 g2 g2 g2 g2 g2 g2 g2</td><td class="ids">8 8 8 8 8 8 8 8 8</td></tr><tr><td>3</td><td class="ids">4 5 6 7 8 9 10 11 12</td><td class="ids">d3 g3 gs3 a3 bb3 d4 e4 g4 gs4</td><td class="ids">12 16 17 18 19 24 27 32 34</td></tr><tr><td>9</td><td class="ids">2 4 6 8 10 12 14 16 18</td><td class="ids">g2 d3 gs3 bb3 e4 gs4 bb4 e5 g5</td><td class="ids">8 12 17 19 27 34 38 54 64</td></tr><tr><td>8</td><td class="ids">1 4 7 10 13 16 19 22 25</td><td class="ids">d2 d3 a3 e4 a4 e5 gs5 d6 fs6</td><td class="ids">6 12 18 27 36 54 68 96 121</td></tr><tr><td>7</td><td class="ids"><i>0</i> 4 8 12 16 20 24 28 <i>32</i></td><td class="ids">g1 d3 bb3 gs4 e5 a5 f6 a6 cs7</td><td class="ids">4 12 19 34 54 72 114 144 181</td></tr></tbody></table></div>
+<p class="tnote">Event 3 (spread 1) takes nine neighbouring pitches of the material, d3 to gs4. Event 9 (spread 2) takes every second pitch from g2 upward. Event 7 (spread 4) spans the whole material, g1 to cs7, in every fourth pitch.</p>
+</section>
+<!-- ======================================================= -->
+<section id="sd-notes">
+<div class="sec-head">
+<div class="label">Review</div>
+<h4 class="serif">Things worth knowing</h4>
+</div>
+<div class="w-notes">
+<div class="w-note">
+<h5>IDs are positions in the pitch material</h5>
+<p>An ID is not a partial number. It is a position in the 33 pitches of the material: without transposition ID 0 is g1 (partial 4), ID 2 is g2 (partial 8), ID 32 is cs7 (partial 181). Partial numbers only come in at the end, through <code>multiplicators</code>, for the Pd sequencer.</p>
+<p>The bottom voice of every row is 0 before transposition, so the lowest ID of an event is the transposition itself. At event 7 the transposition envelope reaches its point (70, 0), and voice 1 lands on g1.</p>
+</div>
+<div class="w-note">
+<h5>The highest ID must stay at 32</h5>
+<p><code>(nth j pitch-mat)</code> and <code>(nth j multiplicators)</code> return NIL for any ID above 32, so the voice would get no pitch and the sequencer no partial. The envelopes of the piece reach exactly 32: in the 11-event trace at event 7 (0 + 8 × 4), and with the piece’s 100 events at events 67–69 (traced with the stand-in resampling). Raising the transposition or the spread around x = 70, or adding variance, runs past the end: with variance 0.25 and seed 7, event 7 reached ID 35.</p>
+</div>
+<div class="w-note">
+<h5>Doublings below f = 1</h5>
+<p>With a spread factor between 0 and 1, some voices share an ID (event 1: 2 2 3 3 3 4 4 4 5), so several voices sit on the same pitch. Nine distinct IDs need <var>f</var> ≥ 1. At <var>f</var> = 0 all voices form the unison the usage comment describes.</p>
+</div>
+<div class="w-note">
+<h5>Exact halves go to the even ID</h5>
+<p>Common Lisp’s <code>round</code> rounds 2.5 to 2 and 7.5 to 8. With <var>f</var> = 2.5 the row becomes (0 2 5 8 10 12 15 18 20), with steps 2 3 3 2 2 3 3 2. Rounding halves up gives (0 3 5 8 10 13 15 18 20), steps 3 2 3 2 3 2 3 2 — a regular alternation. For that, replace <code>(round x)</code> in <code>spread-develop</code> with:</p>
+<pre>(floor (+ x 1/2))</pre>
+<p style="margin-top:12px">In Opusmodus the envelope values are floats and can land a hair above or below .5, so in exactly these cases the two variants may differ.</p>
+</div>
+<div class="w-note">
+<h5>Variance above 1 turns the fan over</h5>
+<p><var>d</var> = 1 + <var>v</var> · <var>r</var> reaches 0 when <var>v</var> · <var>r</var> = −1. With variance 1.5 a row can get a negative factor and therefore negative values; a test gave rows like (0 0 −1 −1 −1). After transposition these can fall below ID 0, and <code>(nth -1 pitch-mat)</code> stops with an error, because <code>nth</code> accepts no negative index. Keep variance below 1: 0.25 means the spread breathes by ±25 %.</p>
+</div>
+<div class="w-note">
+<h5>Check the resampling once in Opusmodus</h5>
+<p>The plain version assumes that <code>envelope-samples</code> includes both the first and the last x and interpolates linearly, as the docstring implies. The check at the end of <code>spread-develop.lisp</code> returns <code>(:ENVELOPE T :ROWS T)</code> if that holds. If it returns NIL, <code>env-samples-y</code> needs adjusting to Opusmodus’s sampling.</p>
+</div>
+</div>
+<footer class="src">
+<p><span class="label">Method</span> All numbers on this page come from running both variants in SBCL 2.2.9.</p>
+<p><span class="label">Sources</span> No public reference page for <code>envelope-samples</code> or <code>rnd-number</code> was found; the stand-ins follow the behaviour described in the function’s own docstring.</p>
+</footer>
+</section>
+  </div>
+</details>
 
   <!-- 2.6 -->
   <h3 id="om-export"><span class="n">2.6</span><span lang="de">Zahlenfolgen für Pure Data exportieren</span><span lang="en">Exporting number sequences to Pure Data</span></h3>
@@ -1762,6 +3107,78 @@ cc-62 70 3000;</code></pre>
     }, { passive: true });
     mark();
   }
+})();
+
+// ---- open a collapsed walkthrough when a link points into it ----
+(function () {
+  'use strict';
+  function openForHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    var d = el.closest('details'), opened = false;
+    while (d) {
+      if (!d.open) { d.open = true; opened = true; }
+      d = d.parentElement ? d.parentElement.closest('details') : null;
+    }
+    if (opened) el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openForHash);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) setTimeout(openForHash, 0);
+  });
+  openForHash();
+})();
+
+// ---- Inside spread-develop: voice-ID chart tooltip ----
+(function () {
+  var box = document.getElementById('sd-idchart');
+  if (!box) return;
+  var svg = box.querySelector('svg');
+  var data = JSON.parse(box.getAttribute('data-voices'));
+  var tip = box.querySelector('.w-tip');
+  var cross = svg.querySelector('.cross');
+  var L = +box.getAttribute('data-l'), R = +box.getAttribute('data-r');
+  var T = +box.getAttribute('data-t'), B = +box.getAttribute('data-b');
+  var ymax = +box.getAttribute('data-ymax');
+  var W = +box.getAttribute('data-w');
+  var ev = data[0].length;
+  function sx(i) { return L + i * (R - L) / (ev - 1); }
+  function sy(v) { return B - v * (B - T) / ymax; }
+  var dots = svg.querySelector('.dots');
+  function show(i) {
+    cross.setAttribute('x1', sx(i)); cross.setAttribute('x2', sx(i));
+    cross.style.display = '';
+    var html = '<div class="th">event ' + i + '</div>';
+    var marks = '';
+    for (var k = 0; k < data.length; k++) {
+      var v = data[k][i];
+      html += 'voice ' + (data.length - k) + '  ' + (v < 10 ? ' ' : '') + v + '<br>';
+      marks += '<circle class="dot" r="4" cx="' + sx(i) + '" cy="' + sy(v) + '"></circle>';
+    }
+    dots.innerHTML = marks;
+    tip.innerHTML = html;
+    tip.hidden = false;
+    var rect = svg.getBoundingClientRect();
+    var scale = rect.width / W;
+    var px = sx(i) * scale;
+    var tw = tip.offsetWidth;
+    var left = px + 14;
+    if (left + tw > box.clientWidth + box.scrollLeft - 4) left = px - tw - 14;
+    tip.style.left = left + 'px';
+  }
+  function hide() { tip.hidden = true; cross.style.display = 'none'; dots.innerHTML = ''; }
+  svg.addEventListener('pointermove', function (e) {
+    var rect = svg.getBoundingClientRect();
+    var x = (e.clientX - rect.left) * W / rect.width;
+    var i = Math.round((x - L) / ((R - L) / (ev - 1)));
+    if (i < 0) i = 0; if (i > ev - 1) i = ev - 1;
+    show(i);
+  });
+  svg.addEventListener('pointerleave', hide);
+  hide();
 })();
 
 </script>
